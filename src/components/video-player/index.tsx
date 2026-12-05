@@ -26,6 +26,12 @@ import { useLaunchSources } from "./hooks/use-launch-sources"
 import { buildShareLink } from "./launch"
 import { useVideoTools } from "./hooks/use-video-tools"
 import { useSavedFolder } from "./hooks/use-saved-folder"
+import { useMediaJobs } from "./hooks/use-media-jobs"
+import { JobPanel } from "./job-panel"
+import { downloadFile } from "./download"
+import { convertToMp4, exportClip, extractSpeechAudio } from "./media-engine"
+import { transcribe } from "./transcribe"
+import { toSrt } from "./speech"
 
 // Status bar messages are stored as functions of the message table so they
 // follow a language switch.
@@ -163,6 +169,63 @@ export function VideoPlayer() {
   }, [folder])
   const hasLocalItems = playlist.some((item) => item.source === "local")
 
+  // In-browser media tools (ffmpeg.wasm, loaded on first use).
+  const jobs = useMediaJobs()
+  const [jobResult, setJobResult] = useState<File | null>(null)
+  // Generated subtitles are kept apart from playlist items so attaching one
+  // doesn't change the current item and restart playback.
+  const [generatedSubtitles, setGeneratedSubtitles] = useState<Record<string, File>>({})
+  const reportFailure = useCallback((reason: "busy" | "cancelled" | "failed", failed: Notice) => {
+    setNotice(reason === "busy" ? (m) => m.tools.busy : reason === "cancelled" ? (m) => m.tools.cancelled : failed)
+  }, [setNotice])
+  const convertCurrent = useCallback(async () => {
+    const item = currentItem
+    if (!item?.file) return
+    const source = item.file
+    const outcome = await jobs.run("convert", item.name, async (report) => {
+      return convertToMp4(source, report.progress, (plan) => { report.running(); if (plan.reencodeVideo) report.slow() })
+    })
+    if (!outcome.ok) { reportFailure(outcome.reason, (m) => m.tools.convertFailed); return }
+    const { video, subtitle } = outcome.value
+    const { added } = addLocalFiles(subtitle ? [video, subtitle] : [video], { insertAfter: item.id })
+    if (added[0]) { selectVideo(added[0].id); stopPlayback() }
+    setJobResult(video)
+    setNotice((m) => `${m.tools.convertDone.replace("{name}", video.name)}${subtitle ? ` ${m.tools.subtitleExtracted}` : ""}`)
+  }, [currentItem, jobs, reportFailure, addLocalFiles, selectVideo, stopPlayback, setNotice])
+  const exportCurrentClip = useCallback(async (start: number, end: number) => {
+    const source = currentItem?.file
+    if (!source) return
+    const outcome = await jobs.run("clip", currentItem.name, async (report) => {
+      return exportClip(source, start, end, report.progress)
+    })
+    if (!outcome.ok) { reportFailure(outcome.reason, (m) => m.tools.clipFailed); return }
+    downloadFile(outcome.value, outcome.value.name)
+    setNotice((m) => m.tools.clipDone.replace("{name}", outcome.value.name))
+  }, [currentItem, jobs, reportFailure, setNotice])
+  const generateSubtitles = useCallback(async (language: string) => {
+    const item = currentItem
+    const source = item?.file
+    if (!item || !source) return
+    const outcome = await jobs.run("transcribe", item.name, async (report) => {
+      const audio = await extractSpeechAudio(source, (ratio) => report.stage("audio", ratio))
+      report.stage("model")
+      return transcribe(audio, language, (ratio) => report.stage("model", ratio), (ratio) => report.stage("speech", ratio))
+    })
+    if (!outcome.ok) {
+      const noAudio = outcome.reason === "failed" && outcome.error instanceof Error && outcome.error.message === "no-audio"
+      reportFailure(outcome.reason, noAudio ? (m) => m.tools.noAudio : (m) => m.tools.transcribeFailed)
+      return
+    }
+    const cues = outcome.value
+    if (!cues.length) { setNotice((m) => m.tools.noSpeech); return }
+    const subtitle = new File([toSrt(cues)], `${item.name.replace(/\.[^./]+$/, "")}.srt`, { type: "text/plain" })
+    setGeneratedSubtitles((current) => ({ ...current, [item.id]: subtitle }))
+    setJobResult(subtitle)
+    setNotice((m) => m.tools.subtitlesGenerated.replace("{count}", String(cues.length)))
+  }, [currentItem, jobs, reportFailure, setNotice])
+  const isLocalFile = !!currentItem?.file
+  const canConvert = isLocalFile && (error === "unsupported" || error === "decode")
+
   // Dialog logic for clearing the playlist
   const clearDialog = useClearDialog({
     hasPlaylist,
@@ -293,6 +356,13 @@ export function VideoPlayer() {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onVideoEnded={handleVideoEnded}
+            convert={canConvert ? {
+              onConvert: () => void convertCurrent(),
+              busy: !!jobs.job,
+              label: messages.tools.convert,
+              hint: messages.tools.convertHint,
+              warning: (currentItem?.file?.size ?? 0) > 2 * 1024 ** 3 ? messages.tools.tooLarge : undefined,
+            } : undefined}
             resume={folder.savedName && !hasLocalItems ? { name: folder.savedName, onResume: folder.resume, onForget: folder.forget, busy: folder.busy } : undefined}
             messages={messages.playerSurface}
           />
@@ -317,7 +387,19 @@ export function VideoPlayer() {
             messages={messages.playback}
             feedback={messages.feedback}
           />
-          <StudyTools key={currentId ?? "empty"} initialSubtitle={currentItem?.subtitleFile} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
+          <JobPanel
+            job={jobs.job}
+            result={jobResult}
+            onCancel={jobs.cancel}
+            onDownload={() => { if (jobResult) downloadFile(jobResult, jobResult.name) }}
+            onDismiss={() => setJobResult(null)}
+            messages={messages.tools}
+          />
+          <StudyTools key={currentId ?? "empty"} initialSubtitle={(currentId && generatedSubtitles[currentId]) || currentItem?.subtitleFile}
+            onExportClip={isLocalFile ? (start, end) => void exportCurrentClip(start, end) : undefined}
+            onConvert={isLocalFile ? () => void convertCurrent() : undefined}
+            onGenerateSubtitles={isLocalFile ? (language) => void generateSubtitles(language) : undefined}
+            toolsBusy={!!jobs.job} toolMessages={messages.tools} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
         </div>
 
         <PlaylistPanel

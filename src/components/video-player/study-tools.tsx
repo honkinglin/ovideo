@@ -1,21 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { RefObject } from "react"
-import { Captions, ChevronRight, Repeat } from "lucide-react"
+import { Captions, ChevronRight, Repeat, Scissors, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import type { VideoPlayerMessages } from "./i18n"
+import type { ToolMessages, VideoPlayerMessages } from "./i18n"
 import { formatPosition, toWebVtt } from "./subtitles"
+import { SPEECH_LANGUAGES, type SpeechLanguage } from "./speech"
 import type { useSegmentLoop } from "./hooks/use-segment-loop"
 
 type StudyToolsProps = {
   /** Subtitle matched at import time; loaded once when this video is shown. */
   initialSubtitle?: File
+  /** Export the A–B segment; undefined when the current video isn't a local file. */
+  onExportClip?: (start: number, end: number) => void
+  onConvert?: () => void
+  onGenerateSubtitles?: (language: SpeechLanguage) => void
+  toolsBusy: boolean
+  toolMessages: ToolMessages
   videoRef: RefObject<HTMLVideoElement | null>
   available: boolean
   loop: ReturnType<typeof useSegmentLoop>
   messages: VideoPlayerMessages["study"]
 }
 
-export function StudyTools({ initialSubtitle, videoRef, available, loop, messages }: StudyToolsProps) {
+export function StudyTools({ initialSubtitle, onExportClip, onConvert, onGenerateSubtitles, toolsBusy, toolMessages, videoRef, available, loop, messages }: StudyToolsProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const trackRef = useRef<HTMLTrackElement | null>(null)
   const generation = useRef(0)
@@ -24,6 +31,7 @@ export function StudyTools({ initialSubtitle, videoRef, available, loop, message
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<"invalid" | "tooLarge" | "readFailed" | null>(null)
   const [invalidB, setInvalidB] = useState(false)
+  const [speechLanguage, setSpeechLanguage] = useState<SpeechLanguage>("auto")
 
   useEffect(() => () => { generation.current++ }, [])
   useEffect(() => {
@@ -93,6 +101,15 @@ export function StudyTools({ initialSubtitle, videoRef, available, loop, message
             </>}
           </div>
           {error && <p role="alert" className="text-destructive">{messages[error]}</p>}
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+            <select className="field-select h-9 text-xs" aria-label={toolMessages.speechLanguage} title={toolMessages.speechLanguage} value={speechLanguage} disabled={!onGenerateSubtitles} onChange={(event) => setSpeechLanguage(event.target.value as SpeechLanguage)}>
+              {SPEECH_LANGUAGES.map((code) => <option key={code} value={code}>{toolMessages.languages[code]}</option>)}
+            </select>
+            <Button size="sm" variant="outline" className="bg-card" disabled={!onGenerateSubtitles || toolsBusy} onClick={() => onGenerateSubtitles?.(speechLanguage)}>
+              <Sparkles className="mr-1.5 h-4 w-4 text-highlight" aria-hidden="true" />{toolMessages.generateSubtitles}
+            </Button>
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">{onGenerateSubtitles ? toolMessages.aiHint : toolMessages.localOnly}</p>
         </section>
         <section className="space-y-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground"><Repeat className="h-4 w-4" aria-hidden="true" /><span aria-live="polite" className="tabular-nums">A {formatPosition(loop.a)} – B {formatPosition(loop.b)}</span></div>
@@ -103,6 +120,13 @@ export function StudyTools({ initialSubtitle, videoRef, available, loop, message
             <Button size="sm" variant="ghost" disabled={loop.a === null} onClick={() => { loop.clear(); setInvalidB(false) }}>{messages.clearLoop}</Button>
           </div>
           {invalidB && <p role="alert" className="text-destructive">{messages.invalidB}</p>}
+        </section>
+        <section className="space-y-3 md:col-span-2">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground"><Scissors className="h-4 w-4" aria-hidden="true" />{onExportClip ? toolMessages.clipHint : toolMessages.localOnly}</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" variant="outline" className="bg-card" disabled={!onExportClip || toolsBusy || loop.a === null || loop.b === null} onClick={() => { if (loop.a !== null && loop.b !== null) onExportClip?.(loop.a, loop.b) }}>{toolMessages.exportClip}</Button>
+            <Button size="sm" variant="outline" className="bg-card" disabled={!onConvert || toolsBusy} onClick={onConvert}>{toolMessages.convert}</Button>
+          </div>
         </section>
         <div className="space-y-1.5 text-xs leading-relaxed text-muted-foreground md:col-span-2">
           <p>{messages.hint}</p>

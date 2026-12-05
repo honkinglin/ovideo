@@ -1,5 +1,5 @@
 import type { RefObject } from "react"
-import { FileVideo, FolderClock, LoaderCircle, TriangleAlert } from "lucide-react"
+import { FileVideo, FolderClock, LoaderCircle, TriangleAlert, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { VideoItem } from "./types"
@@ -19,11 +19,13 @@ type PlayerSurfaceProps = {
   onDrop: React.DragEventHandler<HTMLDivElement>
   onVideoEnded: () => void
   resume?: { name: string; onResume: () => void; onForget: () => void; busy: boolean }
+  /** Offered when a local file fails to play: convert it in the browser. */
+  convert?: { onConvert: () => void; busy: boolean; label: string; hint: string; warning?: string }
   messages: VideoPlayerMessages["playerSurface"]
   feedback: VideoPlayerMessages["feedback"]
 }
 
-export function PlayerSurface({ currentItem, videoRef, isDragActive, status, error, onRetry, onOpenFiles, onDragOver, onDragLeave, onDrop, onVideoEnded, resume, messages, feedback }: PlayerSurfaceProps) {
+export function PlayerSurface({ currentItem, videoRef, isDragActive, status, error, onRetry, onOpenFiles, onDragOver, onDragLeave, onDrop, onVideoEnded, resume, convert, messages, feedback }: PlayerSurfaceProps) {
   const loading = (status === "loading" || status === "buffering") && !error
   return (
     <div
@@ -70,10 +72,19 @@ export function PlayerSurface({ currentItem, videoRef, isDragActive, status, err
       )}
       {error && (
         <div className="absolute inset-0 flex items-center justify-center bg-stage/95 p-6">
-          <div role="alert" className="flex max-w-sm flex-col items-center gap-4 text-center text-sm text-white/80">
+          <div role="alert" className="flex max-w-md flex-col items-center gap-4 text-center text-sm text-white/80">
             <TriangleAlert className="h-6 w-6 text-primary" aria-hidden="true" />
             <p className="leading-relaxed">{feedback[error]}</p>
-            <Button onClick={onRetry}>{feedback.retry}</Button>
+            {convert ? (
+              <>
+                <p className="text-xs leading-relaxed text-white/55">{convert.hint}</p>
+                {convert.warning && <p className="text-xs leading-relaxed text-primary">{convert.warning}</p>}
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button onClick={convert.onConvert} disabled={convert.busy}><Wand2 className="mr-2 h-4 w-4" aria-hidden="true" />{convert.label}</Button>
+                  <Button variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={onRetry}>{feedback.retry}</Button>
+                </div>
+              </>
+            ) : <Button onClick={onRetry}>{feedback.retry}</Button>}
           </div>
         </div>
       )}

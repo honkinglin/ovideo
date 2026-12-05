@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import type { RefObject } from "react"
 import { formatPosition } from "../subtitles"
+import { downloadFile } from "../download"
 
 export type SnapshotResult = { ok: true; name: string } | { ok: false; reason: "unavailable" | "blocked" }
 
@@ -53,12 +54,7 @@ export function useVideoTools(videoRef: RefObject<HTMLVideoElement | null>) {
     })
     if (!blob) return { ok: false, reason: "blocked" }
     const name = snapshotName(videoName, video.currentTime)
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = name
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadFile(blob, name)
     return { ok: true, name }
   }, [videoRef])
 

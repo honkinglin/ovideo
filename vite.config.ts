@@ -117,13 +117,21 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         // Social preview image is only fetched by crawlers; keep it out of the offline cache.
-        globIgnores: ['**/og-image.png']
+        // Heavy on-demand engines (speech worker, ffmpeg core) load only when a tool is used.
+        globIgnores: ['**/og-image.png', '**/transcribe.worker-*.js', '**/ffmpeg-core-*.js']
       },
       devOptions: {
         enabled: false
       }
     })
   ],
+  // ffmpeg.wasm spawns its own worker; pre-bundling breaks the worker URL.
+  optimizeDeps: {
+    exclude: ["@ffmpeg/ffmpeg", "@ffmpeg/util"],
+  },
+  worker: {
+    format: "es",
+  },
   build: {
     // hls.js (~600 kB) is loaded on demand only when an M3U8 URL is played.
     chunkSizeWarningLimit: 650,

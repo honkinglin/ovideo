@@ -29,6 +29,9 @@
 - **⚡ Playback Controls** - Variable speed playback (0.25x - 3x), picture in picture, and one-click frame snapshots (PNG)
 - **💬 Subtitle Matching** - Subtitles named like a video (`ep01.srt`, `ep01.zh.vtt`) load automatically when imported together
 - **📂 Folder Resume** - In Chrome and Edge, the last imported folder can be reopened after a reload with one click
+- **🔁 Convert to MP4** - Files the browser can't play (e.g. MKV with AC3, AVI) convert to MP4 locally with ffmpeg.wasm; compatible streams are copied, embedded text subtitles are extracted
+- **✂️ Clip Export** - Save the A–B segment as an MP4
+- **🤖 AI Subtitles** - Generate timed SRT subtitles from speech with Whisper (transformers.js), on WebGPU when available
 
 ### 🎨 User Experience
 - **🌓 Theme Support** - Automatic dark/light theme switching
@@ -210,6 +213,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). DASH is not supported.
 - Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume. Where the File System Access API exists (Chromium desktop), Import Folder uses the system folder picker and stores only the folder handle in IndexedDB so it can be reopened later, after the browser grants permission again; video bytes are never stored.
 - Frame snapshots of remote videos need the server to allow CORS; local videos always work.
+- Media tools work on local files only. The ffmpeg.wasm engine (~32 MB, single-threaded so no cross-origin isolation headers are needed) and the ONNX runtime are served from this site and fetched on first use, not precached. The Whisper model (`onnx-community/whisper-base`, ~80 MB) is downloaded from the Hugging Face hub on first use; audio and video never leave the device. Conversion output is held in memory, so very large files (over ~2 GB) can fail.
 - Remote URLs (including any query parameters) and the latest 200 progress entries are saved in browser localStorage. Clearing the playlist removes saved remote URLs; clearing site data removes all history and preferences.
 - Storage failures do not prevent playback. Videos within three seconds of the end restart from the beginning.
 - Deployment paths use `VITE_BASE` consistently for assets, manifest scope, and launch URL. For GitHub Pages use `VITE_BASE=/ovideo/ npm run build`.
@@ -221,7 +225,7 @@ The existing React 19 / Vite 7 / Tailwind 3 architecture is retained. `package-l
 
 ## Subtitles, segment loops, and keyboard controls
 
-Open **Subtitles, segment loop & shortcuts** beneath the video controls.
+Open **Subtitles, segment loop & tools** beneath the video controls.
 
 - Import a UTF-8 `.srt` or `.vtt` file up to 2 MB. SRT is converted locally to WebVTT. Captions use the browser's native video text track, including native fullscreen. You can hide, show, replace, or remove them. Invalid replacements preserve the previous captions.
 - Set **A** at the start of a passage, seek forward, then set **B**. B must be at least 0.5 seconds after A; setting B enables the loop. Pause the loop to seek freely, or clear the markers. A-B takes priority over playlist repeat mode.

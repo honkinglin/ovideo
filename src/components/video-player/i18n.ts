@@ -73,7 +73,18 @@ type PreferencesMessages = {
   languageOptions: Record<Language, string>
 }
 
+export type ToolMessages = {
+  convert: string; convertHint: string; loadingEngine: string; converting: string; slowNote: string
+  convertDone: string; subtitleExtracted: string; convertFailed: string; download: string; dismiss: string
+  cancel: string; cancelled: string; busy: string; exportClip: string; exporting: string; clipDone: string
+  clipFailed: string; localOnly: string; clipHint: string; transcribing: string; tooLarge: string
+  generateSubtitles: string; speechLanguage: string; languages: Record<string, string>; aiHint: string
+  extractingAudio: string; downloadingModel: string; subtitlesGenerated: string; noSpeech: string
+  transcribeFailed: string; noAudio: string; downloadSubtitles: string
+}
+
 export type VideoPlayerMessages = {
+  tools: ToolMessages
   study: {
     title: string; importSubtitle: string; reading: string; showSubtitle: string; hideSubtitle: string; removeSubtitle: string
     invalid: string; tooLarge: string; readFailed: string; markA: string; markB: string; pauseLoop: string; resumeLoop: string; clearLoop: string
@@ -105,8 +116,30 @@ export type VideoPlayerMessages = {
 
 const translations: Record<Language, VideoPlayerMessages> = {
   zh: {
+    tools: {
+      convert: "转换为 MP4 并播放",
+      convertHint: "这个文件的格式或编码浏览器无法直接播放。可以在本机转换成 MP4，文件不会上传。第一次使用需要下载约 32 MB 的转换引擎。",
+      loadingEngine: "正在下载转换引擎（约 32 MB，只需一次）",
+      converting: "正在转换 {name}", slowNote: "这个视频需要重新编码，会比较慢，请保持页面打开。",
+      convertDone: "已转换为 {name}，正在播放。", subtitleExtracted: "文件里的字幕也已加载。",
+      convertFailed: "转换失败。文件可能已损坏，或使用了转换引擎不支持的编码。",
+      download: "下载 MP4", dismiss: "关闭", cancel: "取消", cancelled: "已取消。",
+      busy: "已有任务在进行，请等它完成或先取消。",
+      exportClip: "导出 A–B 片段", exporting: "正在导出片段", clipDone: "已导出片段 {name}",
+      clipFailed: "导出片段失败，请重试。", localOnly: "仅本地视频可用",
+      clipHint: "导出为 MP4，通常几秒钟完成；起点会对齐到 A 点前最近的关键帧。",
+      transcribing: "正在识别语音并生成字幕",
+      generateSubtitles: "AI 生成字幕", speechLanguage: "视频语言",
+      languages: { auto: "自动识别", zh: "中文", en: "英语", ja: "日语", ko: "韩语", fr: "法语", de: "德语", es: "西班牙语", ru: "俄语", pt: "葡萄牙语", it: "意大利语" },
+      aiHint: "在本机用 Whisper 识别语音，音频不会上传。第一次使用会从 Hugging Face 下载约 80 MB 的模型；支持 WebGPU 的浏览器（如新版 Chrome、Edge）会快很多。",
+      extractingAudio: "正在提取音频", downloadingModel: "正在加载语音识别模型（首次需下载约 80 MB）",
+      subtitlesGenerated: "已生成 {count} 条字幕并加载。", noSpeech: "没有识别到语音。",
+      transcribeFailed: "字幕生成失败。可以换一个浏览器或稍后再试。", noAudio: "这个视频没有音轨。",
+      downloadSubtitles: "下载字幕",
+      tooLarge: "文件超过 2 GB，浏览器内存可能不够，转换可能失败。",
+    },
     study: {
-      title: "字幕、片段循环与快捷键", importSubtitle: "导入字幕", reading: "正在读取…", showSubtitle: "显示字幕", hideSubtitle: "隐藏字幕", removeSubtitle: "移除字幕",
+      title: "字幕、片段循环与工具", importSubtitle: "导入字幕", reading: "正在读取…", showSubtitle: "显示字幕", hideSubtitle: "隐藏字幕", removeSubtitle: "移除字幕",
       invalid: "字幕格式无效，请选择包含有效时间轴的 UTF-8 SRT 或 VTT 文件。", tooLarge: "字幕文件不能超过 2 MB。", readFailed: "字幕读取失败，请重新选择文件。",
       markA: "设置 A 点", markB: "设置 B 点", pauseLoop: "暂停片段循环", resumeLoop: "启用片段循环", clearLoop: "清除片段",
       invalidB: "B 点必须比 A 点至少晚 0.5 秒。", hint: "设置 B 点后自动循环 A–B；切换视频会清除字幕和片段。字幕仅在本机读取。",
@@ -195,8 +228,30 @@ const translations: Record<Language, VideoPlayerMessages> = {
     },
   },
   en: {
+    tools: {
+      convert: "Convert to MP4 and play",
+      convertHint: "Your browser can't play this file's format or codec. You can convert it to MP4 on this device; nothing is uploaded. The first conversion downloads a 32 MB engine.",
+      loadingEngine: "Downloading the conversion engine (32 MB, one time only)",
+      converting: "Converting {name}", slowNote: "This video has to be re-encoded, which takes a while. Keep this page open.",
+      convertDone: "Converted to {name}. Now playing.", subtitleExtracted: "Its embedded subtitles are loaded too.",
+      convertFailed: "Conversion failed. The file may be damaged or use a codec the engine doesn't support.",
+      download: "Download MP4", dismiss: "Dismiss", cancel: "Cancel", cancelled: "Cancelled.",
+      busy: "Another task is running. Wait for it to finish or cancel it first.",
+      exportClip: "Export A–B clip", exporting: "Exporting clip", clipDone: "Exported clip {name}",
+      clipFailed: "Couldn't export the clip. Try again.", localOnly: "Local videos only",
+      clipHint: "Saves an MP4, usually within seconds. The start snaps to the keyframe just before A.",
+      transcribing: "Recognizing speech and writing subtitles",
+      generateSubtitles: "Generate subtitles with AI", speechLanguage: "Spoken language",
+      languages: { auto: "Detect automatically", zh: "Chinese", en: "English", ja: "Japanese", ko: "Korean", fr: "French", de: "German", es: "Spanish", ru: "Russian", pt: "Portuguese", it: "Italian" },
+      aiHint: "Speech is recognized on this device with Whisper; audio is never uploaded. The first run downloads an 80 MB model from Hugging Face. Browsers with WebGPU, such as recent Chrome and Edge, are much faster.",
+      extractingAudio: "Extracting audio", downloadingModel: "Loading the speech model (80 MB download the first time)",
+      subtitlesGenerated: "Generated and loaded {count} subtitle lines.", noSpeech: "No speech was recognized.",
+      transcribeFailed: "Couldn't generate subtitles. Try another browser or try again later.", noAudio: "This video has no audio track.",
+      downloadSubtitles: "Download subtitles",
+      tooLarge: "This file is over 2 GB and may not fit in browser memory, so conversion could fail.",
+    },
     study: {
-      title: "Subtitles, segment loop & shortcuts", importSubtitle: "Import subtitles", reading: "Reading…", showSubtitle: "Show subtitles", hideSubtitle: "Hide subtitles", removeSubtitle: "Remove subtitles",
+      title: "Subtitles, segment loop & tools", importSubtitle: "Import subtitles", reading: "Reading…", showSubtitle: "Show subtitles", hideSubtitle: "Hide subtitles", removeSubtitle: "Remove subtitles",
       invalid: "Invalid subtitles. Choose a UTF-8 SRT or VTT file with valid cue timings.", tooLarge: "Subtitle files must be 2 MB or smaller.", readFailed: "Unable to read subtitles. Please select the file again.",
       markA: "Set A", markB: "Set B", pauseLoop: "Pause segment loop", resumeLoop: "Enable segment loop", clearLoop: "Clear segment",
       invalidB: "B must be at least 0.5 seconds after A.", hint: "Setting B loops A–B. Switching videos clears subtitles and the segment. Subtitles stay on this device.",

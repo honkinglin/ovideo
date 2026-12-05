@@ -204,7 +204,7 @@ export const SEO_PAGES: SeoPage[] = [
         lead: "一句一句地听，直到听懂",
         intro: "学外语、扒台词、练乐器时，最常做的事就是把同一段反复播放。Ovideo 可以标记 A、B 两点自动循环，配合外挂字幕和 0.25 到 3 倍速，一句一句地听。",
         steps: [
-          "打开视频后，展开播放器下方的「字幕、片段循环与快捷键」。",
+          "打开视频后，展开播放器下方的「字幕、片段循环与工具」。",
           "点「导入字幕」加载 .srt 或 .vtt 文件；字幕和视频同名时，导入视频时就会自动加载。",
           "播放到句子开头按 [ 设置 A 点，到结尾按 ] 设置 B 点，这一段就会自动循环。按 \\ 清除。",
         ],
@@ -222,7 +222,7 @@ export const SEO_PAGES: SeoPage[] = [
         lead: "Hear it line by line until it clicks",
         intro: "Learning a language, transcribing dialogue or practising an instrument all come down to replaying the same few seconds. Ovideo loops between points A and B, with external subtitles and 0.25x to 3x speed, so you can go line by line.",
         steps: [
-          "With a video open, expand Subtitles, segment loop & shortcuts below the player.",
+          "With a video open, expand Subtitles, segment loop & tools below the player.",
           "Choose Import subtitles to load an .srt or .vtt file. Subtitles that share the video's name load automatically when you import the video.",
           "Press [ at the start of a line and ] at its end; that stretch now loops. Press \\ to clear it.",
         ],
@@ -232,6 +232,88 @@ export const SEO_PAGES: SeoPage[] = [
           { q: "Is the loop frame-accurate?", a: "No. The browser checks the loop boundaries on playback events, so expect a few tenths of a second of drift." },
         ],
         linkText: "A-B repeat player",
+      },
+    },
+  },
+  {
+    slug: "convert-to-mp4",
+    copy: {
+      zh: {
+        title: "MKV、AVI 转 MP4 在线转换 - 不上传，在浏览器里本地转换 | Ovideo",
+        description: "在浏览器里把 MKV、AVI、MOV 等视频转换成 MP4，文件不上传到任何服务器。能直接复制的音视频流会原样保留，速度很快；内嵌字幕会一起提取。",
+        heading: "视频转 MP4（本地转换）",
+        lead: "打不开的视频，在本机转成 MP4 就能看",
+        intro: "MKV、AVI 里常有浏览器不支持的编码，比如 AC3 音频或旧的 MPEG-4 视频。Ovideo 内置浏览器版 FFmpeg，在你的电脑上把它们转换成 MP4：能直接复制的音视频流原样保留，只重新编码不兼容的部分，内嵌的文字字幕也会一起提取出来。",
+        steps: [
+          "点「打开视频」选择要转换的文件。",
+          "如果浏览器无法播放，播放区会出现「转换为 MP4 并播放」；也可以在「字幕、片段循环与工具」里随时转换。",
+          "转换完成后会自动播放，点「下载 MP4」保存到电脑。",
+        ],
+        faq: [
+          { q: "文件会上传吗？", a: "不会。转换在浏览器里完成。第一次使用会从本站下载约 32 MB 的转换引擎，之后浏览器会缓存。" },
+          { q: "转换要多久？", a: "只需复制音视频流时通常几秒钟就能完成。需要重新编码视频（例如 AVI 里的旧编码）时会慢很多，具体取决于视频长度和电脑性能。" },
+          { q: "有文件大小限制吗？", a: "转换结果暂存在浏览器内存中，超过约 2 GB 的文件可能因内存不足而失败。" },
+        ],
+        linkText: "视频转 MP4",
+      },
+      en: {
+        title: "Convert MKV and AVI to MP4 Online - Private, In-Browser Conversion | Ovideo",
+        description: "Convert MKV, AVI, MOV and other videos to MP4 right in your browser, without uploading them. Streams MP4 can carry are copied as-is for speed, and embedded subtitles are extracted too.",
+        heading: "Convert video to MP4 (in your browser)",
+        lead: "Turn videos that won't play into MP4s that do",
+        intro: "MKV and AVI files often use codecs browsers can't play, such as AC3 audio or legacy MPEG-4 video. Ovideo includes a browser build of FFmpeg that converts them to MP4 on your computer: compatible streams are copied untouched, only incompatible ones are re-encoded, and embedded text subtitles come along.",
+        steps: [
+          "Choose Open Videos and pick the file to convert.",
+          "If your browser can't play it, the player offers Convert to MP4 and play. You can also convert any time from Subtitles, segment loop & tools.",
+          "The result plays as soon as it's ready. Choose Download MP4 to save it.",
+        ],
+        faq: [
+          { q: "Is my file uploaded?", a: "No. Conversion runs in your browser. The first conversion downloads a 32 MB engine from this site, which your browser then caches." },
+          { q: "How long does it take?", a: "When streams can be copied it usually takes seconds. Re-encoding video, for example legacy codecs in AVI files, is much slower and depends on the video's length and your computer." },
+          { q: "Is there a size limit?", a: "The result is held in browser memory, so files larger than about 2 GB may fail for lack of memory." },
+        ],
+        linkText: "Convert to MP4",
+      },
+    },
+  },
+  {
+    slug: "ai-subtitle-generator",
+    copy: {
+      zh: {
+        title: "AI 字幕生成器 - 免费、本地识别语音生成 SRT 字幕 | Ovideo",
+        description: "用 Whisper 在浏览器里识别视频语音，自动生成带时间轴的 SRT 字幕，音频不上传。支持中文、英语、日语、韩语等，可直接播放或下载字幕。",
+        heading: "AI 字幕生成器",
+        lead: "给没有字幕的视频，自动配上字幕",
+        intro: "Ovideo 在你的浏览器里运行 OpenAI 的 Whisper 语音识别模型，把视频里的语音转成带时间轴的字幕，生成后立即显示在视频上，也可以下载为 SRT 文件。音频全程只在你的设备上处理。",
+        steps: [
+          "打开一个本地视频，展开「字幕、片段循环与工具」。",
+          "选择视频里说的语言（不确定可以选「自动识别」），点「AI 生成字幕」。",
+          "生成完成后字幕会自动加载；点「下载字幕」可以保存 .srt 文件。",
+        ],
+        faq: [
+          { q: "音频会上传吗？", a: "不会。识别在浏览器里完成。第一次使用会从 Hugging Face 下载约 80 MB 的模型文件，之后浏览器会缓存。" },
+          { q: "识别要多久？", a: "支持 WebGPU 的浏览器（如新版 Chrome、Edge）通常比视频本身快很多；不支持时会改用 CPU，速度明显变慢，长视频需要耐心等待。" },
+          { q: "准确吗？", a: "清晰的人声通常识别得很好，背景音乐大、多人同时说话或口音较重时会出错。中文结果有时会是繁体字。" },
+        ],
+        linkText: "AI 字幕生成",
+      },
+      en: {
+        title: "AI Subtitle Generator - Free, Private Speech-to-SRT in Your Browser | Ovideo",
+        description: "Generate timed SRT subtitles from a video's speech with Whisper, running in your browser so audio is never uploaded. Works for English, Chinese, Japanese, Korean and more; play them instantly or download.",
+        heading: "AI subtitle generator",
+        lead: "Add subtitles to videos that don't have any",
+        intro: "Ovideo runs OpenAI's Whisper speech recognition model in your browser, turning the speech in a video into timed subtitles that appear on the video right away and can be downloaded as an SRT file. The audio is processed only on your device.",
+        steps: [
+          "Open a local video and expand Subtitles, segment loop & tools.",
+          "Pick the spoken language (or Detect automatically) and choose Generate subtitles with AI.",
+          "The subtitles load as soon as they're ready. Choose Download subtitles to save the .srt file.",
+        ],
+        faq: [
+          { q: "Is my audio uploaded?", a: "No. Recognition runs in your browser. The first run downloads an 80 MB model from Hugging Face, which your browser then caches." },
+          { q: "How long does it take?", a: "With WebGPU, available in recent Chrome and Edge, it's usually much faster than the video's length. Without it the CPU does the work, which is noticeably slower for long videos." },
+          { q: "How accurate is it?", a: "Clear speech is usually transcribed well. Loud music, overlapping speakers or strong accents cause mistakes." },
+        ],
+        linkText: "AI subtitle generator",
       },
     },
   },

@@ -4,7 +4,7 @@ import { fileIdentity, isSubtitleFile, isVideoFile, matchSubtitle } from "../imp
 import { readStorage, writeStorage } from "../storage"
 import type { VideoItem } from "../types"
 
-export type AddFilesOptions = { sortMode?: "alphabetical" }
+export type AddFilesOptions = { sortMode?: "alphabetical"; insertAfter?: string }
 const STORAGE_KEY = "ovideo.playlist.v1"
 function restorePlaylist(): VideoItem[] {
   const stored = readStorage<unknown>(STORAGE_KEY, [])
@@ -60,7 +60,10 @@ export function useVideoPlaylist() {
     }
     skipped += subtitles.length - matched.size
     if (options?.sortMode === "alphabetical") added.sort(comparePlaylistItems)
-    setPlaylist((prev) => [...prev, ...added])
+    setPlaylist((prev) => {
+      const anchor = options?.insertAfter ? prev.findIndex((item) => item.id === options.insertAfter) : -1
+      return anchor < 0 ? [...prev, ...added] : [...prev.slice(0, anchor + 1), ...added, ...prev.slice(anchor + 1)]
+    })
     setCurrentId((id) => id ?? added[0]?.id ?? null)
     return { added, skipped, subtitles: added.filter((item) => item.subtitleFile).length }
   }, [playlist])

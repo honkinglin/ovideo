@@ -15,7 +15,10 @@
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
     "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@huggingface/transformers": "^4.3.2",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-scroll-area": "^1.2.10",

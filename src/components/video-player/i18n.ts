@@ -26,6 +26,10 @@ type PlaybackMessages = {
 }
 
 type PlayerSurfaceMessages = {
+  heroTitle: string
+  heroBody: string
+  heroAction: string
+  heroDrop: string
   idlePrompt: string
   dragOverlay: string
   tsUnsupported: string
@@ -139,6 +143,10 @@ const translations: Record<Language, VideoPlayerMessages> = {
       pause: "暂停",
     },
     playerSurface: {
+      heroTitle: "拖入视频，马上播放",
+      heroBody: "支持 MP4、WebM、MOV、TS 和 M3U8 在线流，导入文件夹会按集数自动排序。视频不会离开你的电脑。",
+      heroAction: "选择视频文件",
+      heroDrop: "也可以把文件或整个文件夹拖到这里",
       idlePrompt: "选择或导入一个视频开始播放",
       dragOverlay: "松开鼠标以导入视频",
       tsUnsupported:
@@ -224,6 +232,10 @@ const translations: Record<Language, VideoPlayerMessages> = {
       pause: "Pause",
     },
     playerSurface: {
+      heroTitle: "Drop in a video to start watching",
+      heroBody: "Plays MP4, WebM, MOV, TS and M3U8 streams. Imported folders are sorted by episode. Your videos never leave this computer.",
+      heroAction: "Choose video files",
+      heroDrop: "Or drag files or a whole folder here",
       idlePrompt: "Choose or import a video to start playback",
       dragOverlay: "Drop to import videos",
       tsUnsupported:

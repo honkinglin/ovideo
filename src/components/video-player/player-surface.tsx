@@ -1,5 +1,5 @@
 import type { RefObject } from "react"
-import { ListVideo } from "lucide-react"
+import { FileVideo, LoaderCircle, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { VideoItem } from "./types"
@@ -23,23 +23,50 @@ type PlayerSurfaceProps = {
 }
 
 export function PlayerSurface({ currentItem, videoRef, isDragActive, status, error, onRetry, onOpenFiles, onDragOver, onDragLeave, onDrop, onVideoEnded, messages, feedback }: PlayerSurfaceProps) {
+  const loading = (status === "loading" || status === "buffering") && !error
   return (
-    <div className={cn("relative aspect-video min-h-[180px] w-full overflow-hidden rounded-lg border border-dashed border-border bg-muted lg:aspect-auto lg:flex-1", isDragActive && "border-primary/60 bg-primary/5")}
-      onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
+    <div
+      className={cn("viewfinder relative w-full overflow-hidden rounded-lg bg-stage text-white lg:min-h-[320px] lg:flex-1", currentItem ? "aspect-video lg:aspect-auto" : "min-h-[300px]")}
+      data-drag={isDragActive}
+      data-empty={!currentItem}
+      onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
+    >
+      <span className="viewfinder-b" aria-hidden="true" />
       {currentItem ? (
         <video key={currentItem.id} ref={videoRef} controls playsInline className="h-full w-full bg-black object-contain" onEnded={onVideoEnded} />
       ) : (
-        <button type="button" onClick={onOpenFiles} className="flex h-full min-h-[180px] w-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2">
-          <ListVideo className="h-8 w-8" />{messages.idlePrompt}
-        </button>
-      )}
-      {isDragActive && <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-sm">{messages.dragOverlay}</div>}
-      {(status === "loading" || status === "buffering") && !error && <div role="status" className="pointer-events-none absolute left-3 top-3 rounded bg-background/90 px-3 py-2 text-sm">{feedback[status]}</div>}
-      {error && <div className="absolute inset-0 flex items-center justify-center bg-background/90 p-4">
-        <div role="alert" className="max-w-sm space-y-3 text-center text-sm">
-          <p>{feedback[error]}</p><Button onClick={onRetry}>{feedback.retry}</Button>
+        <div className="flex h-full items-center px-7 py-14 sm:px-14 lg:px-20">
+          <div className="max-w-[34rem]">
+            <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">{messages.heroTitle}</h2>
+            <p className="mt-4 max-w-[30rem] text-sm leading-relaxed text-white/60 sm:text-base">{messages.heroBody}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Button size="lg" className="px-6" onClick={onOpenFiles}>
+                <FileVideo className="mr-2 h-4 w-4" aria-hidden="true" />{messages.heroAction}
+              </Button>
+              <span className="text-sm text-white/45">{messages.heroDrop}</span>
+            </div>
+          </div>
         </div>
-      </div>}
+      )}
+      {isDragActive && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stage/80 text-lg font-medium text-primary">
+          {messages.dragOverlay}
+        </div>
+      )}
+      {loading && (
+        <div role="status" className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-md bg-black/70 px-3 py-1.5 text-xs text-white/90 backdrop-blur">
+          <LoaderCircle className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />{feedback[status]}
+        </div>
+      )}
+      {error && (
+        <div className="absolute inset-0 flex items-center justify-center bg-stage/95 p-6">
+          <div role="alert" className="flex max-w-sm flex-col items-center gap-4 text-center text-sm text-white/80">
+            <TriangleAlert className="h-6 w-6 text-primary" aria-hidden="true" />
+            <p className="leading-relaxed">{feedback[error]}</p>
+            <Button onClick={onRetry}>{feedback.retry}</Button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

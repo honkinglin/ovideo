@@ -1,9 +1,5 @@
-import {
-  type ChangeEventHandler,
-  useEffect,
-  useRef,
-} from "react"
-import { FileVideo, FolderOpen, Link2, Trash2 } from "lucide-react"
+import type { ChangeEventHandler } from "react"
+import { FileVideo, FolderOpen, Link2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -24,7 +20,6 @@ type MediaToolbarProps = {
   fileInputRef: React.RefObject<HTMLInputElement | null>
   folderInputRef: React.RefObject<HTMLInputElement | null>
   isUrlDialogOpen: boolean
-  hasPlaylist: boolean
   urlValue: string
   urlError: string | null
   onUrlDialogOpenChange: (open: boolean) => void
@@ -33,10 +28,6 @@ type MediaToolbarProps = {
   onUrlCancel: () => void
   onFileInputChange: ChangeEventHandler<HTMLInputElement>
   onFolderInputChange: ChangeEventHandler<HTMLInputElement>
-  isClearDialogOpen: boolean
-  onClearDialogOpenChange: (open: boolean) => void
-  onConfirmClearPlaylist: () => void
-  onCancelClearPlaylist: () => void
   messages: VideoPlayerMessages["toolbar"]
 }
 
@@ -44,7 +35,6 @@ export function MediaToolbar({
   fileInputRef,
   folderInputRef,
   isUrlDialogOpen,
-  hasPlaylist,
   urlValue,
   urlError,
   onUrlDialogOpenChange,
@@ -53,31 +43,10 @@ export function MediaToolbar({
   onUrlCancel,
   onFileInputChange,
   onFolderInputChange,
-  isClearDialogOpen,
-  onClearDialogOpenChange,
-  onConfirmClearPlaylist,
-  onCancelClearPlaylist,
   messages,
 }: MediaToolbarProps) {
-  const clearContainerRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (!isClearDialogOpen) return
-    const handlePointerDown = (event: MouseEvent) => {
-      const container = clearContainerRef.current
-      if (!container) return
-      if (!container.contains(event.target as Node)) {
-        onCancelClearPlaylist()
-      }
-    }
-    document.addEventListener("mousedown", handlePointerDown)
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown)
-    }
-  }, [isClearDialogOpen, onCancelClearPlaylist])
-
   return (
-    <div className="flex flex-wrap items-center gap-2 pt-4">
+    <div className="flex items-center gap-1.5">
       <input
         ref={fileInputRef}
         type="file"
@@ -97,19 +66,19 @@ export function MediaToolbar({
         onChange={onFolderInputChange}
       />
 
-      <Button onClick={() => fileInputRef.current?.click()}>
-        <FileVideo className="mr-2 h-4 w-4" />
-        {messages.openVideo}
+      <Button size="sm" className="px-3" onClick={() => fileInputRef.current?.click()} title={messages.openVideo}>
+        <FileVideo className="h-4 w-4 mr-1.5" aria-hidden="true" />
+        <span>{messages.openVideo}</span>
       </Button>
-      <Button variant="secondary" onClick={() => folderInputRef.current?.click()}>
-        <FolderOpen className="mr-2 h-4 w-4" />
-        {messages.importFolder}
+      <Button size="sm" variant="ghost" className="px-3" onClick={() => folderInputRef.current?.click()} title={messages.importFolder}>
+        <FolderOpen className="h-4 w-4 mr-1.5" aria-hidden="true" />
+        <span>{messages.importFolder}</span>
       </Button>
       <Dialog open={isUrlDialogOpen} onOpenChange={onUrlDialogOpenChange}>
         <DialogTrigger asChild>
-          <Button variant="outline">
-            <Link2 className="mr-2 h-4 w-4" />
-            {messages.addLink}
+          <Button size="sm" variant="ghost" className="px-3" title={messages.addLink}>
+            <Link2 className="h-4 w-4 mr-1.5" aria-hidden="true" />
+            <span>{messages.addLink}</span>
           </Button>
         </DialogTrigger>
         <DialogContent>
@@ -124,6 +93,9 @@ export function MediaToolbar({
               placeholder={messages.linkPlaceholder}
               value={urlValue}
               onChange={(event) => onUrlValueChange(event.target.value)}
+              onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing) onUrlConfirm() }}
+              autoComplete="off"
+              spellCheck={false}
             />
             {urlError ? <p className="text-xs text-destructive">{urlError}</p> : null}
           </div>
@@ -137,44 +109,6 @@ export function MediaToolbar({
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <div className="relative" ref={clearContainerRef}>
-        <Button
-          variant="ghost"
-          disabled={!hasPlaylist}
-          onClick={() => onClearDialogOpenChange(!isClearDialogOpen)}
-        >
-          <Trash2 className="mr-2 h-4 w-4" />
-          {messages.clearList}
-        </Button>
-        {isClearDialogOpen ? (
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            aria-label={messages.clearConfirmTitle}
-            className="absolute left-0 top-full z-40 mt-2 w-64 rounded-md border border-border bg-background p-4 shadow-lg"
-          >
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold">{messages.clearConfirmTitle}</h3>
-              <p className="text-xs text-muted-foreground">
-                {messages.clearConfirmDescription}
-              </p>
-            </div>
-            <div className="mt-4 flex justify-end gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={onCancelClearPlaylist}>
-                {messages.cancel}
-              </Button>
-              <Button
-                type="button"
-                variant="destructive"
-                size="sm"
-                onClick={onConfirmClearPlaylist}
-              >
-                {messages.confirm}
-              </Button>
-            </div>
-          </div>
-        ) : null}
-      </div>
     </div>
   )
 }

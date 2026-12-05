@@ -33,7 +33,7 @@
 - **🌍 Internationalization** - Multi-language support (English/Chinese)
 - **📱 Responsive Design** - Optimized for desktop and mobile devices
 - **🎪 Drag & Drop** - Intuitive file dropping interface
-- **🔄 Modern UI** - Built with shadcn/ui and Radix Primitives
+- **🔄 Modern UI** - Editing-bay style workspace built with shadcn/ui and Radix Primitives
 - **📲 PWA Support** - Installable as a native app with offline capabilities; the installed app can be chosen as the system "Open with" video player (Chromium desktop) and receives shared video links (Android)
 
 ## 🚀 Getting Started
@@ -76,7 +76,7 @@ Ovideo is a Progressive Web App (PWA) that can be installed on your device for a
 
 ### Offline Capabilities
 - **Service Worker Caching**: The app shell and playback engine are cached for offline access. Remote video content is not downloaded or cached. Local videos must be selected again after reopening.
-- **Font Caching**: Google Fonts are cached for consistent typography
+- **Self-hosted Fonts**: IBM Plex Sans ships with the app, so no requests go to third-party font services
 - **Update Prompt**: New versions wait for you to save playback progress and update
 
 ### Cross-Platform Support

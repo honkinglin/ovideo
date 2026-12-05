@@ -7,7 +7,7 @@ export function UpdateNotice({ messages, onBeforeUpdate }: { messages: VideoPlay
   const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useRegisterSW()
   const [failed, setFailed] = useState(false)
   if (!needRefresh) return null
-  return <div role="status" className="flex flex-wrap items-center gap-3 rounded border p-3 text-sm">
+  return <div role="status" className="flex shrink-0 flex-wrap items-center gap-3 border-b border-border bg-primary/10 px-4 py-2.5 text-sm lg:px-5">
     <span>{failed ? messages.updateFailed : messages.updateReady}</span>
     <Button size="sm" onClick={async () => {
       onBeforeUpdate()

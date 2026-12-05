@@ -16,7 +16,12 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Noto Sans SC"', "system-ui", "sans-serif"],
+      },
       colors: {
+        highlight: "hsl(var(--highlight))",
+        stage: "hsl(var(--stage))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

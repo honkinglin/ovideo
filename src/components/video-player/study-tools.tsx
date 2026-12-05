@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import type { RefObject } from "react"
+import { Captions, ChevronRight, Repeat } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { VideoPlayerMessages } from "./i18n"
 import { formatPosition, toWebVtt } from "./subtitles"
@@ -67,33 +68,43 @@ export function StudyTools({ videoRef, available, loop, messages }: StudyToolsPr
   }
 
   return (
-    <details className="shrink-0 rounded-lg border px-3 py-2 text-sm">
-      <summary className="cursor-pointer font-medium">{messages.title}</summary>
-      <div className="mt-3 space-y-3">
+    <details className="group/study shrink-0 rounded-lg border border-border bg-card text-sm open:pb-1">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-4 py-3 font-medium marker:hidden hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-open/study:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+        <span>{messages.title}</span>
+      </summary>
+      <div className="grid gap-x-8 gap-y-5 border-t border-border px-4 pb-3 pt-4 md:grid-cols-2">
         <input ref={inputRef} type="file" accept=".srt,.vtt" aria-label={messages.importSubtitle} className="hidden" onChange={(event) => {
           const file = event.target.files?.[0]
           event.target.value = ""
           if (file) void loadSubtitle(file)
         }} />
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="outline" disabled={!available || busy} onClick={() => inputRef.current?.click()}>{busy ? messages.reading : messages.importSubtitle}</Button>
-          {subtitle && <>
-            <span className="max-w-[180px] truncate" title={subtitle.name}>{subtitle.name}</span>
-            <Button size="sm" variant="outline" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? messages.hideSubtitle : messages.showSubtitle}</Button>
-            <Button size="sm" variant="ghost" onClick={() => { generation.current++; setSubtitle(null); setError(null) }}>{messages.removeSubtitle}</Button>
-          </>}
+        <section className="space-y-3">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground"><Captions className="h-4 w-4" aria-hidden="true" />SRT / VTT</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" variant="outline" className="bg-card" disabled={!available || busy} onClick={() => inputRef.current?.click()}>{busy ? messages.reading : messages.importSubtitle}</Button>
+            {subtitle && <>
+              <span className="max-w-[180px] truncate text-muted-foreground" title={subtitle.name}>{subtitle.name}</span>
+              <Button size="sm" variant="outline" className="bg-card" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? messages.hideSubtitle : messages.showSubtitle}</Button>
+              <Button size="sm" variant="ghost" onClick={() => { generation.current++; setSubtitle(null); setError(null) }}>{messages.removeSubtitle}</Button>
+            </>}
+          </div>
+          {error && <p role="alert" className="text-destructive">{messages[error]}</p>}
+        </section>
+        <section className="space-y-3">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground"><Repeat className="h-4 w-4" aria-hidden="true" /><span aria-live="polite" className="tabular-nums">A {formatPosition(loop.a)} – B {formatPosition(loop.b)}</span></div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" variant="outline" className="bg-card" disabled={!available} onClick={() => { loop.markA(); setInvalidB(false) }}>{messages.markA}</Button>
+            <Button size="sm" variant="outline" className="bg-card" disabled={!available || loop.a === null} onClick={() => setInvalidB(!loop.markB())}>{messages.markB}</Button>
+            <Button size="sm" variant={loop.enabled ? "default" : "outline"} className={loop.enabled ? "" : "bg-card"} disabled={loop.b === null} aria-pressed={loop.enabled} onClick={loop.toggle}>{loop.enabled ? messages.pauseLoop : messages.resumeLoop}</Button>
+            <Button size="sm" variant="ghost" disabled={loop.a === null} onClick={() => { loop.clear(); setInvalidB(false) }}>{messages.clearLoop}</Button>
+          </div>
+          {invalidB && <p role="alert" className="text-destructive">{messages.invalidB}</p>}
+        </section>
+        <div className="space-y-1.5 text-xs leading-relaxed text-muted-foreground md:col-span-2">
+          <p>{messages.hint}</p>
+          <p>{messages.shortcuts}</p>
         </div>
-        {error && <p role="alert" className="text-destructive">{messages[error]}</p>}
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="outline" disabled={!available} onClick={() => { loop.markA(); setInvalidB(false) }}>{messages.markA}</Button>
-          <Button size="sm" variant="outline" disabled={!available || loop.a === null} onClick={() => setInvalidB(!loop.markB())}>{messages.markB}</Button>
-          <span aria-live="polite">A {formatPosition(loop.a)} → B {formatPosition(loop.b)}</span>
-          <Button size="sm" variant="outline" disabled={loop.b === null} aria-pressed={loop.enabled} onClick={loop.toggle}>{loop.enabled ? messages.pauseLoop : messages.resumeLoop}</Button>
-          <Button size="sm" variant="ghost" disabled={loop.a === null} onClick={() => { loop.clear(); setInvalidB(false) }}>{messages.clearLoop}</Button>
-        </div>
-        {invalidB && <p role="alert" className="text-destructive">{messages.invalidB}</p>}
-        <p className="text-xs text-muted-foreground">{messages.hint}</p>
-        <p className="text-xs text-muted-foreground">{messages.shortcuts}</p>
       </div>
     </details>
   )

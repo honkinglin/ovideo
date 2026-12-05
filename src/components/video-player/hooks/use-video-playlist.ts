@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { comparePlaylistItems, getFileLabel, getNameFromUrl } from "../utils"
-import { fileIdentity, isVideoFile } from "../import-files"
+import { fileIdentity, isSubtitleFile, isVideoFile, matchSubtitle } from "../import-files"
 import { readStorage, writeStorage } from "../storage"
 import type { VideoItem } from "../types"
 
@@ -46,16 +46,23 @@ export function useVideoPlaylist() {
     const seen = new Set(playlist.map((item) => item.identity))
     let skipped = 0
     const added: VideoItem[] = []
-    for (const file of Array.from(files)) {
+    const all = Array.from(files)
+    const subtitles = all.filter(isSubtitleFile)
+    const matched = new Set<File>()
+    for (const file of all) {
+      if (isSubtitleFile(file)) continue
       const identity = fileIdentity(file)
       if (!isVideoFile(file) || seen.has(identity)) { skipped++; continue }
       seen.add(identity)
-      added.push({ id: crypto.randomUUID(), name: file.name, source: "local", relativePath: getFileLabel(file), file, identity })
+      const subtitleFile = matchSubtitle(file, subtitles)
+      if (subtitleFile) matched.add(subtitleFile)
+      added.push({ id: crypto.randomUUID(), name: file.name, source: "local", relativePath: getFileLabel(file), file, identity, subtitleFile })
     }
+    skipped += subtitles.length - matched.size
     if (options?.sortMode === "alphabetical") added.sort(comparePlaylistItems)
     setPlaylist((prev) => [...prev, ...added])
     setCurrentId((id) => id ?? added[0]?.id ?? null)
-    return { added, skipped }
+    return { added, skipped, subtitles: added.filter((item) => item.subtitleFile).length }
   }, [playlist])
   const addRemoteSource = useCallback((src: string) => {
     const existing = playlist.find((item) => item.src === src)

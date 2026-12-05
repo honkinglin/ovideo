@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import type { RefObject } from "react"
 import { Captions, ChevronRight, Repeat } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -7,13 +7,15 @@ import { formatPosition, toWebVtt } from "./subtitles"
 import type { useSegmentLoop } from "./hooks/use-segment-loop"
 
 type StudyToolsProps = {
+  /** Subtitle matched at import time; loaded once when this video is shown. */
+  initialSubtitle?: File
   videoRef: RefObject<HTMLVideoElement | null>
   available: boolean
   loop: ReturnType<typeof useSegmentLoop>
   messages: VideoPlayerMessages["study"]
 }
 
-export function StudyTools({ videoRef, available, loop, messages }: StudyToolsProps) {
+export function StudyTools({ initialSubtitle, videoRef, available, loop, messages }: StudyToolsProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const trackRef = useRef<HTMLTrackElement | null>(null)
   const generation = useRef(0)
@@ -49,7 +51,7 @@ export function StudyTools({ videoRef, available, loop, messages }: StudyToolsPr
     if (trackRef.current) trackRef.current.track.mode = visible ? "showing" : "disabled"
   }, [visible, subtitle])
 
-  const loadSubtitle = async (file: File) => {
+  const loadSubtitle = useCallback(async (file: File) => {
     const request = ++generation.current
     setError(null)
     if (file.size > 2 * 1024 * 1024) { setBusy(false); setError("tooLarge"); return }
@@ -65,7 +67,8 @@ export function StudyTools({ videoRef, available, loop, messages }: StudyToolsPr
     } finally {
       if (request === generation.current) setBusy(false)
     }
-  }
+  }, [])
+  useEffect(() => { if (initialSubtitle) void loadSubtitle(initialSubtitle) }, [initialSubtitle, loadSubtitle])
 
   return (
     <details className="group/study shrink-0 rounded-lg border border-border bg-card text-sm open:pb-1">

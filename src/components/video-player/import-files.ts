@@ -38,3 +38,20 @@ export function isVideoFile(file: File) {
 export function fileIdentity(file: File) {
   return JSON.stringify([file.webkitRelativePath || file.name, file.size, file.lastModified])
 }
+
+export function isSubtitleFile(file: File) {
+  return /\.(srt|vtt)$/i.test(file.name)
+}
+
+const stem = (path: string) => path.replace(/\.[^./]+$/, "")
+const pathOf = (file: File) => file.webkitRelativePath || file.name
+
+/**
+ * Finds the subtitle shipped next to a video: "ep01.srt" first, then a
+ * language-tagged sibling such as "ep01.zh.srt" ("ep1" never matches "ep10.srt").
+ */
+export function matchSubtitle(video: File, subtitles: File[]) {
+  const base = stem(pathOf(video))
+  return subtitles.find((subtitle) => stem(pathOf(subtitle)) === base)
+    ?? subtitles.find((subtitle) => pathOf(subtitle).startsWith(`${base}.`))
+}

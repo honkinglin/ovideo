@@ -35,3 +35,13 @@ interface ImportMetaEnv {
   readonly VITE_UMAMI_WEBSITE_ID?: string
   readonly VITE_UMAMI_SRC?: string
 }
+
+// File System Access API pieces not yet in TypeScript's DOM lib (Chromium only).
+type FileSystemPermissionMode = "read" | "readwrite"
+interface FileSystemHandle {
+  queryPermission?(descriptor?: { mode?: FileSystemPermissionMode }): Promise<PermissionState>
+  requestPermission?(descriptor?: { mode?: FileSystemPermissionMode }): Promise<PermissionState>
+}
+interface Window {
+  showDirectoryPicker?(options?: { id?: string; mode?: FileSystemPermissionMode; startIn?: string }): Promise<FileSystemDirectoryHandle>
+}

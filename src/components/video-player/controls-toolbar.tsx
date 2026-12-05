@@ -28,6 +28,7 @@ type MediaToolbarProps = {
   onUrlCancel: () => void
   onFileInputChange: ChangeEventHandler<HTMLInputElement>
   onFolderInputChange: ChangeEventHandler<HTMLInputElement>
+  onImportFolder: () => void
   messages: VideoPlayerMessages["toolbar"]
 }
 
@@ -43,6 +44,7 @@ export function MediaToolbar({
   onUrlCancel,
   onFileInputChange,
   onFolderInputChange,
+  onImportFolder,
   messages,
 }: MediaToolbarProps) {
   return (
@@ -51,7 +53,7 @@ export function MediaToolbar({
         ref={fileInputRef}
         type="file"
         className="hidden"
-        accept="video/*,.ts,.m2ts,.mts"
+        accept="video/*,.ts,.m2ts,.mts,.mkv,.mov,.srt,.vtt"
         multiple
         onChange={onFileInputChange}
       />
@@ -59,7 +61,7 @@ export function MediaToolbar({
         ref={folderInputRef}
         type="file"
         className="hidden"
-        accept="video/*,.ts,.m2ts,.mts"
+        accept="video/*,.ts,.m2ts,.mts,.mkv,.mov,.srt,.vtt"
         multiple
         // @ts-expect-error - 非标准属性用于选择文件夹
         webkitdirectory="true"
@@ -70,7 +72,7 @@ export function MediaToolbar({
         <FileVideo className="h-4 w-4 mr-1.5" aria-hidden="true" />
         <span>{messages.openVideo}</span>
       </Button>
-      <Button size="sm" variant="ghost" className="px-3" onClick={() => folderInputRef.current?.click()} title={messages.importFolder}>
+      <Button size="sm" variant="ghost" className="px-3" onClick={onImportFolder} title={messages.importFolder}>
         <FolderOpen className="h-4 w-4 mr-1.5" aria-hidden="true" />
         <span>{messages.importFolder}</span>
       </Button>

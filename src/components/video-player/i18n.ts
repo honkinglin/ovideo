@@ -18,6 +18,9 @@ type ToolbarMessages = {
 }
 
 type PlaybackMessages = {
+  pip: string
+  exitPip: string
+  snapshot: string
   noSelection: string
   tsUnsupported: string
   speedLabel: string
@@ -30,6 +33,8 @@ type PlayerSurfaceMessages = {
   heroBody: string
   heroAction: string
   heroDrop: string
+  resumeFolder: string
+  forgetFolder: string
   idlePrompt: string
   dragOverlay: string
   tsUnsupported: string
@@ -81,6 +86,7 @@ export type VideoPlayerMessages = {
     repeat: string; repeatOff: string; repeatAll: string; repeatOne: string; localHint: string
     update: string; updateReady: string; later: string; updateFailed: string
     copyLink: string; linkCopied: string; copyFailed: string; launchInvalid: string
+    folderDenied: string; subtitlesMatched: string; snapshotSaved: string; snapshotBlocked: string; snapshotUnavailable: string; pipFailed: string
   }
 
   app: {
@@ -104,7 +110,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       invalid: "字幕格式无效，请选择包含有效时间轴的 UTF-8 SRT 或 VTT 文件。", tooLarge: "字幕文件不能超过 2 MB。", readFailed: "字幕读取失败，请重新选择文件。",
       markA: "设置 A 点", markB: "设置 B 点", pauseLoop: "暂停片段循环", resumeLoop: "启用片段循环", clearLoop: "清除片段",
       invalidB: "B 点必须比 A 点至少晚 0.5 秒。", hint: "设置 B 点后自动循环 A–B；切换视频会清除字幕和片段。字幕仅在本机读取。",
-      shortcuts: "快捷键：空格/K 播放暂停 · ←/→ 跳转 5 秒 · ↑/↓ 音量 · M 静音 · F 全屏 · [ 设置 A · ] 设置 B · \u005c 清除片段。输入框和原生视频控件聚焦时保留其键盘操作。",
+      shortcuts: "快捷键：空格/K 播放暂停 · ←/→ 跳转 5 秒 · ↑/↓ 音量 · M 静音 · F 全屏 · P 画中画 · S 截图 · [ 设置 A · ] 设置 B · \u005c 清除片段。输入框和原生视频控件聚焦时保留其键盘操作。",
       fullscreenError: "当前无法进入全屏，请使用视频控件的全屏按钮。",
     },
     feedback: {
@@ -114,6 +120,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       previous: "上一集", next: "下一集", remove: "移除", search: "搜索视频或路径", repeat: "循环模式", repeatOff: "顺序播放", repeatAll: "列表循环", repeatOne: "单集循环",
       localHint: "本地文件重新选择后可恢复进度；在线列表会保存在此浏览器。", update: "保存进度并更新", updateReady: "新版本已就绪，可稍后更新，避免打断播放。", later: "稍后", updateFailed: "更新失败，请稍后重试。",
       copyLink: "复制播放链接", linkCopied: "播放链接已复制，打开即可播放此视频。", copyFailed: "无法自动复制，请手动复制：{link}", launchInvalid: "打开的链接无效，仅支持 HTTP/HTTPS 视频地址。",
+      folderDenied: "没有获得文件夹的读取权限。请点「导入文件夹」重新选择。", subtitlesMatched: "已为 {count} 个视频自动加载同名字幕。", snapshotSaved: "已保存截图 {name}", snapshotBlocked: "无法截图：该在线视频的服务器不允许读取画面（未开启跨域）。本地视频不受影响。", snapshotUnavailable: "视频画面还没加载好，请稍后再截图。", pipFailed: "当前无法进入画中画，请先播放视频再试。",
     },
     app: {
       title: "在线视频播放器",
@@ -136,6 +143,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       clearConfirmDescription: "此操作将移除所有已添加的视频资源，且本地文件的临时链接会被释放。",
     },
     playback: {
+      pip: "画中画", exitPip: "退出画中画", snapshot: "截取当前画面",
       noSelection: "当前未选择视频",
       tsUnsupported: "未检测到 MediaSource 支持，无法播放 TS 格式。",
       speedLabel: "倍速",
@@ -147,6 +155,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       heroBody: "支持 MP4、WebM、MOV、TS 和 M3U8 在线流，导入文件夹会按集数自动排序。视频不会离开你的电脑。",
       heroAction: "选择视频文件",
       heroDrop: "也可以把文件或整个文件夹拖到这里",
+      resumeFolder: "继续播放「{name}」", forgetFolder: "不再提示",
       idlePrompt: "选择或导入一个视频开始播放",
       dragOverlay: "松开鼠标以导入视频",
       tsUnsupported:
@@ -191,7 +200,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       invalid: "Invalid subtitles. Choose a UTF-8 SRT or VTT file with valid cue timings.", tooLarge: "Subtitle files must be 2 MB or smaller.", readFailed: "Unable to read subtitles. Please select the file again.",
       markA: "Set A", markB: "Set B", pauseLoop: "Pause segment loop", resumeLoop: "Enable segment loop", clearLoop: "Clear segment",
       invalidB: "B must be at least 0.5 seconds after A.", hint: "Setting B loops A–B. Switching videos clears subtitles and the segment. Subtitles stay on this device.",
-      shortcuts: "Shortcuts: Space/K play/pause · ←/→ seek 5s · ↑/↓ volume · M mute · F fullscreen · [ set A · ] set B · \u005c clear segment. Focused inputs and native video controls keep their own keyboard behavior.",
+      shortcuts: "Shortcuts: Space/K play/pause · ←/→ seek 5s · ↑/↓ volume · M mute · F fullscreen · P picture in picture · S save frame · [ set A · ] set B · \u005c clear segment. Focused inputs and native video controls keep their own keyboard behavior.",
       fullscreenError: "Fullscreen is unavailable. Try the video's fullscreen control.",
     },
     feedback: {
@@ -201,6 +210,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       previous: "Previous", next: "Next", remove: "Remove", search: "Search videos or paths", repeat: "Repeat mode", repeatOff: "In order", repeatAll: "Repeat all", repeatOne: "Repeat one",
       localHint: "Reselect local files to resume progress. Online playlists are saved in this browser.", update: "Save progress and update", updateReady: "An update is ready. You can update later to avoid interrupting playback.", later: "Later", updateFailed: "Update failed. Please try again later.",
       copyLink: "Copy playback link", linkCopied: "Link copied. Opening it plays this video.", copyFailed: "Unable to copy automatically. Copy this link: {link}", launchInvalid: "The opened link is invalid. Only HTTP/HTTPS video URLs are supported.",
+      folderDenied: "Folder access wasn't granted. Choose Import Folder to select it again.", subtitlesMatched: "Loaded matching subtitles for {count} videos.", snapshotSaved: "Saved frame {name}", snapshotBlocked: "Can't capture this frame: the video's server doesn't allow reading its pixels (no CORS). Local videos are unaffected.", snapshotUnavailable: "The picture hasn't loaded yet. Try again in a moment.", pipFailed: "Picture in picture is unavailable right now. Start playback and try again.",
     },
     app: {
       title: "Online Video Player",
@@ -225,6 +235,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
         "This will remove all videos you added and revoke any temporary links created for local files.",
     },
     playback: {
+      pip: "Picture in picture", exitPip: "Exit picture in picture", snapshot: "Save current frame",
       noSelection: "No video selected",
       tsUnsupported: "MediaSource is not available, TS format cannot be played.",
       speedLabel: "Speed",
@@ -236,6 +247,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       heroBody: "Plays MP4, WebM, MOV, TS and M3U8 streams. Imported folders are sorted by episode. Your videos never leave this computer.",
       heroAction: "Choose video files",
       heroDrop: "Or drag files or a whole folder here",
+      resumeFolder: "Continue “{name}”", forgetFolder: "Don't show again",
       idlePrompt: "Choose or import a video to start playback",
       dragOverlay: "Drop to import videos",
       tsUnsupported:

@@ -1,15 +1,50 @@
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
 import { VitePWA } from "vite-plugin-pwa"
 import { fileURLToPath, URL } from "node:url"
+import { SEO_PAGES } from "./seo/pages"
+import { allPages, applyPage, renderSitemap } from "./seo/render"
 
 const base = `/${(process.env.VITE_BASE || "").replace(/^\/+|\/+$/g, "")}/`.replace(/\/+/g, "/")
+
+// Renders the home page's SEO tags and article into index.html, then emits a
+// static copy per landing page and language (e.g. en/m3u8-player/index.html),
+// plus sitemap.xml and robots.txt. Content lives in seo/pages.ts.
+function seoPages(): Plugin {
+  let site = ""
+  return {
+    name: "ovideo-seo-pages",
+    enforce: "post",
+    configResolved(config) {
+      const value = String(config.env.VITE_SITE_URL || "http://localhost:5173/")
+      site = value.endsWith("/") ? value : `${value}/`
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler: (html) => applyPage(html, SEO_PAGES[0], "zh", site, base),
+    },
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        const index = bundle["index.html"]
+        if (!index || index.type !== "asset") return
+        const html = String(index.source)
+        for (const { page, locale, path } of allPages()) {
+          if (path) this.emitFile({ type: "asset", fileName: `${path}index.html`, source: applyPage(html, page, locale, site, base) })
+        }
+        this.emitFile({ type: "asset", fileName: "sitemap.xml", source: renderSitemap(site) })
+        this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n` })
+      },
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   base,
   plugins: [
     react(),
+    seoPages(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png', 'logo.svg'],
@@ -17,8 +52,8 @@ export default defineConfig({
         name: 'Ovideo - Modern Web Video Player',
         short_name: 'Ovideo',
         description: 'Play local videos, MP4 links and M3U8/HLS streams in your browser. No app to install; local files are never uploaded.',
-        theme_color: '#6366f1',
-        background_color: '#0f0f23',
+        theme_color: '#1B1F26',
+        background_color: '#14171C',
         display: 'standalone',
         orientation: 'any',
         scope: base,

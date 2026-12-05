@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import type { RefObject } from "react"
 
-export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, markB, clearLoop, onFullscreenError }: {
+export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, markB, clearLoop, onFullscreenError, togglePip, snapshot }: {
   videoRef: RefObject<HTMLVideoElement | null>
   enabled: boolean
   togglePlayback: () => void
@@ -9,6 +9,8 @@ export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, m
   markB: () => void
   clearLoop: () => void
   onFullscreenError: () => void
+  togglePip?: () => void
+  snapshot?: () => void
 }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -20,9 +22,9 @@ export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, m
       const video = videoRef.current
       if (!video) return
       const key = event.key.toLowerCase()
-      if (![" ", "k", "arrowleft", "arrowright", "arrowup", "arrowdown", "m", "f", "[", "]", "\\"].includes(key)) return
+      if (![" ", "k", "arrowleft", "arrowright", "arrowup", "arrowdown", "m", "f", "p", "s", "[", "]", "\\"].includes(key)) return
       event.preventDefault()
-      if (event.repeat && [" ", "k", "m", "f", "[", "]", "\\"].includes(key)) return
+      if (event.repeat && [" ", "k", "m", "f", "p", "s", "[", "]", "\\"].includes(key)) return
       if (key === " " || key === "k") togglePlayback()
       if ((key === "arrowleft" || key === "arrowright") && Number.isFinite(video.duration)) {
         video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + (key === "arrowleft" ? -5 : 5)))
@@ -32,6 +34,8 @@ export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, m
       if (key === "[") markA()
       if (key === "]") markB()
       if (key === "\\") clearLoop()
+      if (key === "p") togglePip?.()
+      if (key === "s") snapshot?.()
       if (key === "f") {
         const request = document.fullscreenElement ? document.exitFullscreen?.() : video.requestFullscreen?.()
         if (request) void request.catch(onFullscreenError)
@@ -40,5 +44,5 @@ export function usePlayerShortcuts({ videoRef, enabled, togglePlayback, markA, m
     }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
-  }, [videoRef, enabled, togglePlayback, markA, markB, clearLoop, onFullscreenError])
+  }, [videoRef, enabled, togglePlayback, markA, markB, clearLoop, onFullscreenError, togglePip, snapshot])
 }

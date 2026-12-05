@@ -17,13 +17,15 @@ import { useVideoPlayback } from "./hooks/use-video-playback"
 import { useUrlDialog } from "./hooks/use-url-dialog"
 import { useDragAndDrop } from "./hooks/use-drag-drop"
 import { useClearDialog } from "./hooks/use-clear-dialog"
-import { usePreferences } from "./hooks/use-preferences"
+import { pageLanguage, usePreferences } from "./hooks/use-preferences"
 import { UpdateNotice } from "./update-notice"
 import { StudyTools } from "./study-tools"
 import { useSegmentLoop } from "./hooks/use-segment-loop"
 import { usePlayerShortcuts } from "./hooks/use-player-shortcuts"
 import { useLaunchSources } from "./hooks/use-launch-sources"
 import { buildShareLink } from "./launch"
+import { useVideoTools } from "./hooks/use-video-tools"
+import { useSavedFolder } from "./hooks/use-saved-folder"
 
 // Status bar messages are stored as functions of the message table so they
 // follow a language switch.
@@ -84,18 +86,33 @@ export function VideoPlayer() {
   })
 
   const loop = useSegmentLoop(videoRef, currentId)
+  const { pipSupported, isPip, togglePip, takeSnapshot } = useVideoTools(videoRef)
+  const handleTogglePip = useCallback(() => {
+    void togglePip().then((ok) => { if (!ok) setNotice((m) => m.feedback.pipFailed) })
+  }, [togglePip, setNotice])
+  const handleSnapshot = useCallback(() => {
+    if (!currentItem) return
+    void takeSnapshot(currentItem.name).then((result) => {
+      if (result.ok) setNotice((m) => m.feedback.snapshotSaved.replace("{name}", result.name))
+      else setNotice((m) => result.reason === "blocked" ? m.feedback.snapshotBlocked : m.feedback.snapshotUnavailable)
+    })
+  }, [currentItem, takeSnapshot, setNotice])
   const markBShortcut = () => { loop.markB() }
   usePlayerShortcuts({
     videoRef, enabled: canControlPlayback,
     togglePlayback: handleTogglePlayback, markA: loop.markA, markB: markBShortcut,
     clearLoop: loop.clear, onFullscreenError: () => setNotice((m) => m.study.fullscreenError),
+    togglePip: pipSupported ? handleTogglePip : undefined, snapshot: handleSnapshot,
   })
 
   // Add files to playlist and auto-play the first new video
   const addFilesAndStop = useCallback(
     (files: FileList | File[], options?: AddFilesOptions, failed = 0) => {
-      const { added, skipped } = addLocalFiles(files, options)
-      setNotice((m) => m.feedback.imported.replace("{added}", String(added.length)).replace("{skipped}", String(skipped)).replace("{failed}", String(failed)))
+      const { added, skipped, subtitles } = addLocalFiles(files, options)
+      setNotice((m) => {
+        const summary = m.feedback.imported.replace("{added}", String(added.length)).replace("{skipped}", String(skipped)).replace("{failed}", String(failed))
+        return subtitles ? `${summary} ${m.feedback.subtitlesMatched.replace("{count}", String(subtitles))}` : summary
+      })
       if (added.length) {
         // Always switch to the first newly added video
         selectVideo(added[0].id)
@@ -136,6 +153,15 @@ export function VideoPlayer() {
     // Always switch to the newly added remote video
     onSubmit: openRemote,
   })
+
+  const folder = useSavedFolder(
+    useCallback((result) => addFilesAndStop(result.files, { sortMode: "alphabetical" }, result.failed), [addFilesAndStop]),
+    useCallback(() => setNotice((m) => m.feedback.folderDenied), [setNotice]),
+  )
+  const handleImportFolder = useCallback(() => {
+    if (!folder.pick()) folderInputRef.current?.click()
+  }, [folder])
+  const hasLocalItems = playlist.some((item) => item.source === "local")
 
   // Dialog logic for clearing the playlist
   const clearDialog = useClearDialog({
@@ -194,7 +220,10 @@ export function VideoPlayer() {
     } else move(1, repeat === "all")
   }, [repeat, playlist.length, move, handleTogglePlayback, rewindOnEnd])
 
-  const statusMessage = isImporting ? messages.feedback.importing : notice?.(messages) ?? ""
+  // Landing pages set their own heading; it applies while the UI shows the page's language.
+  const pageHeading = document.documentElement.dataset.heading
+  const heading = pageHeading && pageLanguage() === language ? pageHeading : messages.app.title
+  const statusMessage = isImporting || folder.busy ? messages.feedback.importing : notice?.(messages) ?? ""
   const currentIndex = playlist.findIndex((item) => item.id === currentId)
 
   return (
@@ -204,7 +233,7 @@ export function VideoPlayer() {
           <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={28} height={28} className="h-7 w-7 shrink-0" />
           <span className="text-[17px] font-semibold tracking-tight">Ovideo</span>
           <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-          <h1 className="sr-only truncate text-sm text-muted-foreground sm:not-sr-only">{messages.app.title}</h1>
+          <h1 className="sr-only truncate text-sm text-muted-foreground sm:not-sr-only">{heading}</h1>
         </div>
         <div className="order-last flex w-full items-center md:order-none md:ml-auto md:w-auto">
           <MediaToolbar
@@ -219,6 +248,7 @@ export function VideoPlayer() {
             onUrlCancel={urlDialog.onCancel}
             onFileInputChange={handleFileChange}
             onFolderInputChange={handleFolderChange}
+            onImportFolder={handleImportFolder}
             messages={messages.toolbar}
           />
         </div>
@@ -263,6 +293,7 @@ export function VideoPlayer() {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onVideoEnded={handleVideoEnded}
+            resume={folder.savedName && !hasLocalItems ? { name: folder.savedName, onResume: folder.resume, onForget: folder.forget, busy: folder.busy } : undefined}
             messages={messages.playerSurface}
           />
           <TransportBar
@@ -279,10 +310,14 @@ export function VideoPlayer() {
             onNext={playNext}
             onRepeatChange={setRepeat}
             onCopyLink={copyShareLink}
+            pipSupported={pipSupported}
+            isPip={isPip}
+            onTogglePip={handleTogglePip}
+            onSnapshot={handleSnapshot}
             messages={messages.playback}
             feedback={messages.feedback}
           />
-          <StudyTools key={currentId ?? "empty"} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
+          <StudyTools key={currentId ?? "empty"} initialSubtitle={currentItem?.subtitleFile} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
         </div>
 
         <PlaylistPanel

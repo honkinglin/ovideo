@@ -26,7 +26,9 @@
 - **🔒 Private by Design** - Local videos play entirely in the browser and are never uploaded
 - **🔗 Share Links** - `?url=<video URL>` opens and plays a remote video; the player can copy such a link for the current video
 - **📋 Playlist Management** - Quick switching between playlist items with current item highlighting
-- **⚡ Playback Controls** - Variable speed playback (0.5x - 2x) with consistent cross-platform experience
+- **⚡ Playback Controls** - Variable speed playback (0.25x - 3x), picture in picture, and one-click frame snapshots (PNG)
+- **💬 Subtitle Matching** - Subtitles named like a video (`ep01.srt`, `ep01.zh.vtt`) load automatically when imported together
+- **📂 Folder Resume** - In Chrome and Edge, the last imported folder can be reopened after a reload with one click
 
 ### 🎨 User Experience
 - **🌓 Theme Support** - Automatic dark/light theme switching
@@ -199,10 +201,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
   <p>⭐ Star this repository if you find it helpful!</p>
 </div>
 
+## Landing pages and SEO
+
+`seo/pages.ts` holds the copy for the home page and the format landing pages (`/m3u8-player/`, `/ts-player/`, `/local-video-player/`, `/ab-repeat-player/`), each in Chinese (root) and English (`/en/…`). The `ovideo-seo-pages` plugin in `vite.config.ts` renders each page's title, description, canonical and hreflang links, Open Graph tags and FAQ structured data, plus a crawlable article below the player, and emits `sitemap.xml` and `robots.txt`. A localized page opens the player in its language and uses its own `<h1>`. Note that crawlers read `robots.txt` only at a domain root, so the generated file takes effect with a custom domain.
+
 ## Playback and storage notes
 
 - Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). DASH is not supported.
-- Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume; the app does not retain file access or store video bytes.
+- Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume. Where the File System Access API exists (Chromium desktop), Import Folder uses the system folder picker and stores only the folder handle in IndexedDB so it can be reopened later, after the browser grants permission again; video bytes are never stored.
+- Frame snapshots of remote videos need the server to allow CORS; local videos always work.
 - Remote URLs (including any query parameters) and the latest 200 progress entries are saved in browser localStorage. Clearing the playlist removes saved remote URLs; clearing site data removes all history and preferences.
 - Storage failures do not prevent playback. Videos within three seconds of the end restart from the beginning.
 - Deployment paths use `VITE_BASE` consistently for assets, manifest scope, and launch URL. For GitHub Pages use `VITE_BASE=/ovideo/ npm run build`.

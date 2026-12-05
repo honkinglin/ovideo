@@ -1,6 +1,6 @@
 import type { VideoItem } from "./types"
 
-export const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+export const PLAYBACK_SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]
 
 const TRANSPORT_STREAM_REGEX = /\.(ts|m2ts|mts)$/i
 const HLS_REGEX = /\.m3u8?$/i

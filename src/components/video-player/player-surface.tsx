@@ -1,5 +1,5 @@
 import type { RefObject } from "react"
-import { FileVideo, LoaderCircle, TriangleAlert } from "lucide-react"
+import { FileVideo, FolderClock, LoaderCircle, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { VideoItem } from "./types"
@@ -18,11 +18,12 @@ type PlayerSurfaceProps = {
   onDragLeave: React.DragEventHandler<HTMLDivElement>
   onDrop: React.DragEventHandler<HTMLDivElement>
   onVideoEnded: () => void
+  resume?: { name: string; onResume: () => void; onForget: () => void; busy: boolean }
   messages: VideoPlayerMessages["playerSurface"]
   feedback: VideoPlayerMessages["feedback"]
 }
 
-export function PlayerSurface({ currentItem, videoRef, isDragActive, status, error, onRetry, onOpenFiles, onDragOver, onDragLeave, onDrop, onVideoEnded, messages, feedback }: PlayerSurfaceProps) {
+export function PlayerSurface({ currentItem, videoRef, isDragActive, status, error, onRetry, onOpenFiles, onDragOver, onDragLeave, onDrop, onVideoEnded, resume, messages, feedback }: PlayerSurfaceProps) {
   const loading = (status === "loading" || status === "buffering") && !error
   return (
     <div
@@ -45,6 +46,15 @@ export function PlayerSurface({ currentItem, videoRef, isDragActive, status, err
               </Button>
               <span className="text-sm text-white/45">{messages.heroDrop}</span>
             </div>
+            {resume && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-5">
+                <Button variant="outline" disabled={resume.busy} onClick={resume.onResume} className="max-w-full border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
+                  <FolderClock className="mr-2 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="truncate">{messages.resumeFolder.replace("{name}", resume.name)}</span>
+                </Button>
+                <button type="button" onClick={resume.onForget} className="rounded text-sm text-white/45 underline-offset-4 hover:text-white/70 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{messages.forgetFolder}</button>
+              </div>
+            )}
           </div>
         </div>
       )}

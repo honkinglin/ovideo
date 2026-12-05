@@ -8,6 +8,8 @@ export type VideoItem = {
   identity?: string
   src?: string
   file?: File
+  /** Subtitle found next to a local video at import time. */
+  subtitleFile?: File
 }
 
 export type MpegtsMediaDataSource = {

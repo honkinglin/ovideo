@@ -1,4 +1,4 @@
-import { Link2, Pause, Play, SkipBack, SkipForward } from "lucide-react"
+import { Camera, Link2, Pause, PictureInPicture2, Play, SkipBack, SkipForward } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { PLAYBACK_SPEEDS } from "./utils"
@@ -21,13 +21,17 @@ type TransportBarProps = {
   onNext: () => void
   onRepeatChange: (mode: RepeatMode) => void
   onCopyLink: () => void
+  pipSupported: boolean
+  isPip: boolean
+  onTogglePip: () => void
+  onSnapshot: () => void
   messages: VideoPlayerMessages["playback"]
   feedback: VideoPlayerMessages["feedback"]
 }
 
 export function TransportBar({
   currentItem, isPlaying, playbackRate, canControlPlayback, hasPrevious, hasNext, repeat,
-  onTogglePlayback, onChangePlaybackRate, onPrevious, onNext, onRepeatChange, onCopyLink, messages, feedback,
+  onTogglePlayback, onChangePlaybackRate, onPrevious, onNext, onRepeatChange, onCopyLink, pipSupported, isPip, onTogglePip, onSnapshot, messages, feedback,
 }: TransportBarProps) {
   const detail = currentItem?.source === "remote" ? currentItem.src : currentItem?.relativePath
   return (
@@ -70,6 +74,17 @@ export function TransportBar({
           <option value="all">{feedback.repeatAll}</option>
           <option value="one">{feedback.repeatOne}</option>
         </select>
+
+        <div className="flex items-center rounded-md border border-input bg-card p-0.5">
+          <Button variant="ghost" size="icon" className="h-8 w-8" disabled={!canControlPlayback} onClick={onSnapshot} aria-label={messages.snapshot} title={`${messages.snapshot} (S)`}>
+            <Camera className="h-4 w-4" aria-hidden="true" />
+          </Button>
+          {pipSupported && (
+            <Button variant="ghost" size="icon" className={isPip ? "h-8 w-8 text-highlight" : "h-8 w-8"} disabled={!canControlPlayback} onClick={onTogglePip} aria-pressed={isPip} aria-label={isPip ? messages.exitPip : messages.pip} title={`${isPip ? messages.exitPip : messages.pip} (P)`}>
+              <PictureInPicture2 className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          )}
+        </div>
 
         {currentItem?.source === "remote" && (
           <Button variant="outline" size="sm" className="bg-card" onClick={onCopyLink}>

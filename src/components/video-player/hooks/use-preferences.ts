@@ -5,8 +5,18 @@ import { getMessages, type Language, type ThemeMode } from "../i18n"
 const LANGUAGE_STORAGE_KEY = "ovideo.preferences.language"
 const THEME_STORAGE_KEY = "ovideo.preferences.theme"
 
+/** Language a localized landing page was rendered in, if any. */
+export function pageLanguage(): Language | null {
+  if (typeof document === "undefined") return null
+  const declared = document.documentElement.dataset.pageLang
+  return declared === "en" || declared === "zh" ? declared : null
+}
+
 function readStoredLanguage(): Language {
   if (typeof window === "undefined") return "zh"
+  // A localized page (e.g. /en/…) opens in its own language.
+  const declared = pageLanguage()
+  if (declared) return declared
   let stored: string | null = null
   try { stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY) } catch { /* Storage unavailable. */ }
   return stored === "en" ? "en" : "zh"

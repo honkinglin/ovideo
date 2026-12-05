@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { expect, test } from "@playwright/test"
 
 test("invalid media shows recovery UI; playlist persists, searches and deletes", async ({ page }) => {
@@ -24,7 +25,7 @@ test("invalid media shows recovery UI; playlist persists, searches and deletes",
 
 test("imports local files, reports skips and prevents duplicates", async ({ page }) => {
   await page.goto("/")
-  const input = page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])')
+  const input = page.locator('input[type=file][multiple]:not([webkitdirectory])')
   const file = { name: "lesson.mp4", mimeType: "video/mp4", buffer: Buffer.from("test") }
   await input.setInputFiles([file, { name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("notes") }])
   await expect(page.getByText("1 个视频")).toBeVisible()
@@ -37,7 +38,7 @@ test("plays local video, resumes after reselecting, and switches to MPEG-TS", as
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
-  const input = page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])')
+  const input = page.locator('input[type=file][multiple]:not([webkitdirectory])')
   await input.setInputFiles("tests/fixtures/sample.mp4")
   await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
   await page.locator("video").evaluate(async (video: HTMLVideoElement) => { await video.play(); video.currentTime = 5; video.playbackRate = 1.5; video.volume = 0.4; video.pause(); video.dispatchEvent(new Event("timeupdate")) })
@@ -67,7 +68,7 @@ test("production app shell opens offline after installation of its worker", asyn
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole("button", { name: "打开视频", exact: true })).toBeVisible()
-  await page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])').setInputFiles("tests/fixtures/sample.ts")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').setInputFiles("tests/fixtures/sample.ts")
   await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
 })
 
@@ -75,7 +76,7 @@ test("subtitles render, toggle and clear when switching videos", async ({ page }
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
-  await page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])').first().setInputFiles("tests/fixtures/sample.mp4")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').first().setInputFiles("tests/fixtures/sample.mp4")
   await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
   await page.getByText("字幕、片段循环与快捷键", { exact: true }).click()
   await page.getByLabel("导入字幕", { exact: true }).setInputFiles({ name: "lesson.srt", mimeType: "text/plain", buffer: Buffer.from("1\n00:00:00,000 --> 00:00:11,000\n课程字幕 Hello\n") })
@@ -97,14 +98,14 @@ test("subtitles render, toggle and clear when switching videos", async ({ page }
   await page.screenshot({ path: `test-results/study-${test.info().project.name}.png`, fullPage: true })
   await page.getByLabel("导入字幕", { exact: true }).setInputFiles({ name: "bad.srt", mimeType: "text/plain", buffer: Buffer.from("bad") })
   await expect(page.getByRole("alert")).toContainText("字幕格式无效")
-  await page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])').setInputFiles("tests/fixtures/sample.ts")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').setInputFiles("tests/fixtures/sample.ts")
   await expect(page.locator("video track")).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
 test("A-B loop and shortcuts respect input focus and reset with the video", async ({ page }) => {
   await page.goto("/")
-  await page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])').first().setInputFiles("tests/fixtures/sample.mp4")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').first().setInputFiles("tests/fixtures/sample.mp4")
   await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
   await page.getByText("字幕、片段循环与快捷键", { exact: true }).click()
   await page.locator("video").evaluate((video: HTMLVideoElement) => { video.pause(); video.currentTime = 2 })
@@ -147,7 +148,7 @@ test("expanded study tools keep playback controls reachable in a short desktop w
 
 test("playlist sorting, undo, search feedback and history management preserve playback", async ({ page }) => {
   await page.goto("/")
-  const input = page.locator('input[type=file][accept="video/*,.ts,.m2ts,.mts"]:not([webkitdirectory])')
+  const input = page.locator('input[type=file][multiple]:not([webkitdirectory])')
   await input.setInputFiles(["tests/fixtures/sample.mp4", "tests/fixtures/sample.ts"])
   await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
   await page.locator("video").evaluate((video: HTMLVideoElement) => { video.pause(); video.currentTime = 5; video.dispatchEvent(new Event("pause")) })
@@ -210,4 +211,38 @@ test("an invalid share link shows a notice instead of adding it", async ({ page 
   await page.goto("/?url=javascript%3Aalert(1)")
   await expect(page.getByText("打开的链接无效")).toBeVisible()
   await expect(page.getByText("0 个视频")).toBeVisible()
+})
+
+test("loads a same-name subtitle on import and saves a frame snapshot", async ({ page }) => {
+  await page.goto("/")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').setInputFiles([
+    { name: "sample.mp4", mimeType: "video/mp4", buffer: readFileSync("tests/fixtures/sample.mp4") },
+    { name: "sample.srt", mimeType: "text/plain", buffer: Buffer.from("1\n00:00:00,000 --> 00:00:11,000\n自动字幕\n") },
+  ])
+  await expect(page.getByRole("status").filter({ hasText: "自动加载同名字幕" })).toBeVisible()
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.length)).toBe(1)
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
+  await page.locator("video").evaluate(async (video: HTMLVideoElement) => {
+    video.pause()
+    video.currentTime = 3
+    await new Promise((resolve) => video.addEventListener("seeked", resolve, { once: true }))
+  })
+  const download = page.waitForEvent("download")
+  await page.getByRole("button", { name: "截取当前画面" }).click()
+  expect((await download).suggestedFilename()).toBe("sample_00-03.png")
+  await expect(page.getByText("已保存截图 sample_00-03.png")).toBeVisible()
+})
+
+test("localized landing pages render their heading, language and article", async ({ page }) => {
+  await page.goto("/en/m3u8-player/")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("M3U8 player online")
+  await expect(page.getByRole("button", { name: "Open Videos", exact: true })).toBeVisible()
+  await expect(page.locator("html")).toHaveAttribute("lang", "en")
+  await expect(page.getByRole("heading", { name: "Why does it say the video failed to load?" })).toBeAttached()
+  await page.getByRole("link", { name: "TS player" }).click()
+  await expect(page).toHaveURL(/\/en\/ts-player\/$/)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("TS video player online")
+  await page.goto("/m3u8-player/")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("M3U8 在线播放器")
+  await expect(page.getByRole("button", { name: "打开视频", exact: true })).toBeVisible()
 })

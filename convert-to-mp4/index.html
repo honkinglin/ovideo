@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-lang="zh" data-heading="视频转 MP4（本地转换）">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>MKV、AVI 转 MP4 在线转换 - 不上传，在浏览器里本地转换 | Ovideo</title>
+    <meta name="description" content="在浏览器里把 MKV、AVI、MOV 等视频转换成 MP4，文件不上传到任何服务器。能直接复制的音视频流会原样保留，速度很快；内嵌字幕会一起提取。" />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/convert-to-mp4/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="MKV、AVI 转 MP4 在线转换 - 不上传，在浏览器里本地转换 | Ovideo" />
+    <meta property="og:description" content="在浏览器里把 MKV、AVI、MOV 等视频转换成 MP4，文件不上传到任何服务器。能直接复制的音视频流会原样保留，速度很快；内嵌字幕会一起提取。" />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MKV、AVI 转 MP4 在线转换 - 不上传，在浏览器里本地转换 | Ovideo" />
+    <meta name="twitter:description" content="在浏览器里把 MKV、AVI、MOV 等视频转换成 MP4，文件不上传到任何服务器。能直接复制的音视频流会原样保留，速度很快；内嵌字幕会一起提取。" />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/convert-to-mp4/","description":"在浏览器里把 MKV、AVI、MOV 等视频转换成 MP4，文件不上传到任何服务器。能直接复制的音视频流会原样保留，速度很快；内嵌字幕会一起提取。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"文件会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。转换在浏览器里完成。第一次使用会从本站下载约 32 MB 的转换引擎，之后浏览器会缓存。"}},{"@type":"Question","name":"转换要多久？","acceptedAnswer":{"@type":"Answer","text":"只需复制音视频流时通常几秒钟就能完成。需要重新编码视频（例如 AVI 里的旧编码）时会慢很多，具体取决于视频长度和电脑性能。"}},{"@type":"Question","name":"有文件大小限制吗？","acceptedAnswer":{"@type":"Answer","text":"转换结果暂存在浏览器内存中，超过约 2 GB 的文件可能因内存不足而失败。"}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-6pZenKC0.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-B_K213oB.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">打不开的视频，在本机转成 MP4 就能看</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">MKV、AVI 里常有浏览器不支持的编码，比如 AC3 音频或旧的 MPEG-4 视频。Ovideo 内置浏览器版 FFmpeg，在你的电脑上把它们转换成 MP4：能直接复制的音视频流原样保留，只重新编码不兼容的部分，内嵌的文字字幕也会一起提取出来。</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">使用方法</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>点「打开视频」选择要转换的文件。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>如果浏览器无法播放，播放区会出现「转换为 MP4 并播放」；也可以在「字幕、片段循环与工具」里随时转换。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>转换完成后会自动播放，点「下载 MP4」保存到电脑。</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">常见问题</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">文件会上传吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不会。转换在浏览器里完成。第一次使用会从本站下载约 32 MB 的转换引擎，之后浏览器会缓存。</p></div>
+            <div class="py-5"><h4 class="font-medium">转换要多久？</h4><p class="mt-2 leading-relaxed text-muted-foreground">只需复制音视频流时通常几秒钟就能完成。需要重新编码视频（例如 AVI 里的旧编码）时会慢很多，具体取决于视频长度和电脑性能。</p></div>
+            <div class="py-5"><h4 class="font-medium">有文件大小限制吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">转换结果暂存在浏览器内存中，超过约 2 GB 的文件可能因内存不足而失败。</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="其他工具">
+          <h3 class="text-sm font-semibold text-muted-foreground">其他工具</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/">在线视频播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/m3u8-player/">M3U8 在线播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ts-player/">TS 视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/">本地视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ab-repeat-player/">视频 AB 循环播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ai-subtitle-generator/">AI 字幕生成</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/convert-to-mp4/" hreflang="en">English</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

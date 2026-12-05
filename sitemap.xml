@@ -50,4 +50,24 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ab-repeat-player/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ab-repeat-player/"/>
   </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/convert-to-mp4/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/convert-to-mp4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/convert-to-mp4/"/>
+  </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/en/convert-to-mp4/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/convert-to-mp4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/convert-to-mp4/"/>
+  </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/ai-subtitle-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ai-subtitle-generator/"/>
+  </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/en/ai-subtitle-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ai-subtitle-generator/"/>
+  </url>
 </urlset>

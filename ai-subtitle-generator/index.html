@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-lang="zh" data-heading="AI 字幕生成器">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>AI 字幕生成器 - 免费、本地识别语音生成 SRT 字幕 | Ovideo</title>
+    <meta name="description" content="用 Whisper 在浏览器里识别视频语音，自动生成带时间轴的 SRT 字幕，音频不上传。支持中文、英语、日语、韩语等，可直接播放或下载字幕。" />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ai-subtitle-generator/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="AI 字幕生成器 - 免费、本地识别语音生成 SRT 字幕 | Ovideo" />
+    <meta property="og:description" content="用 Whisper 在浏览器里识别视频语音，自动生成带时间轴的 SRT 字幕，音频不上传。支持中文、英语、日语、韩语等，可直接播放或下载字幕。" />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/ai-subtitle-generator/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 字幕生成器 - 免费、本地识别语音生成 SRT 字幕 | Ovideo" />
+    <meta name="twitter:description" content="用 Whisper 在浏览器里识别视频语音，自动生成带时间轴的 SRT 字幕，音频不上传。支持中文、英语、日语、韩语等，可直接播放或下载字幕。" />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/ai-subtitle-generator/","description":"用 Whisper 在浏览器里识别视频语音，自动生成带时间轴的 SRT 字幕，音频不上传。支持中文、英语、日语、韩语等，可直接播放或下载字幕。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"音频会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。识别在浏览器里完成。第一次使用会从 Hugging Face 下载约 80 MB 的模型文件，之后浏览器会缓存。"}},{"@type":"Question","name":"识别要多久？","acceptedAnswer":{"@type":"Answer","text":"支持 WebGPU 的浏览器（如新版 Chrome、Edge）通常比视频本身快很多；不支持时会改用 CPU，速度明显变慢，长视频需要耐心等待。"}},{"@type":"Question","name":"准确吗？","acceptedAnswer":{"@type":"Answer","text":"清晰的人声通常识别得很好，背景音乐大、多人同时说话或口音较重时会出错。中文结果有时会是繁体字。"}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-6pZenKC0.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-B_K213oB.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">给没有字幕的视频，自动配上字幕</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">Ovideo 在你的浏览器里运行 OpenAI 的 Whisper 语音识别模型，把视频里的语音转成带时间轴的字幕，生成后立即显示在视频上，也可以下载为 SRT 文件。音频全程只在你的设备上处理。</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">使用方法</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>打开一个本地视频，展开「字幕、片段循环与工具」。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>选择视频里说的语言（不确定可以选「自动识别」），点「AI 生成字幕」。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>生成完成后字幕会自动加载；点「下载字幕」可以保存 .srt 文件。</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">常见问题</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">音频会上传吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不会。识别在浏览器里完成。第一次使用会从 Hugging Face 下载约 80 MB 的模型文件，之后浏览器会缓存。</p></div>
+            <div class="py-5"><h4 class="font-medium">识别要多久？</h4><p class="mt-2 leading-relaxed text-muted-foreground">支持 WebGPU 的浏览器（如新版 Chrome、Edge）通常比视频本身快很多；不支持时会改用 CPU，速度明显变慢，长视频需要耐心等待。</p></div>
+            <div class="py-5"><h4 class="font-medium">准确吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">清晰的人声通常识别得很好，背景音乐大、多人同时说话或口音较重时会出错。中文结果有时会是繁体字。</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="其他工具">
+          <h3 class="text-sm font-semibold text-muted-foreground">其他工具</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/">在线视频播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/m3u8-player/">M3U8 在线播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ts-player/">TS 视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/">本地视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ab-repeat-player/">视频 AB 循环播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/convert-to-mp4/">视频转 MP4</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ai-subtitle-generator/" hreflang="en">English</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-heading="Convert video to MP4 (in your browser)">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>Convert MKV and AVI to MP4 Online - Private, In-Browser Conversion | Ovideo</title>
+    <meta name="description" content="Convert MKV, AVI, MOV and other videos to MP4 right in your browser, without uploading them. Streams MP4 can carry are copied as-is for speed, and embedded subtitles are extracted too." />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/en/convert-to-mp4/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/convert-to-mp4/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/convert-to-mp4/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Convert MKV and AVI to MP4 Online - Private, In-Browser Conversion | Ovideo" />
+    <meta property="og:description" content="Convert MKV, AVI, MOV and other videos to MP4 right in your browser, without uploading them. Streams MP4 can carry are copied as-is for speed, and embedded subtitles are extracted too." />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/en/convert-to-mp4/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Convert MKV and AVI to MP4 Online - Private, In-Browser Conversion | Ovideo" />
+    <meta name="twitter:description" content="Convert MKV, AVI, MOV and other videos to MP4 right in your browser, without uploading them. Streams MP4 can carry are copied as-is for speed, and embedded subtitles are extracted too." />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/en/convert-to-mp4/","description":"Convert MKV, AVI, MOV and other videos to MP4 right in your browser, without uploading them. Streams MP4 can carry are copied as-is for speed, and embedded subtitles are extracted too.","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion runs in your browser. The first conversion downloads a 32 MB engine from this site, which your browser then caches."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"When streams can be copied it usually takes seconds. Re-encoding video, for example legacy codecs in AVI files, is much slower and depends on the video's length and your computer."}},{"@type":"Question","name":"Is there a size limit?","acceptedAnswer":{"@type":"Answer","text":"The result is held in browser memory, so files larger than about 2 GB may fail for lack of memory."}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-6pZenKC0.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-B_K213oB.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Turn videos that won't play into MP4s that do</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">MKV and AVI files often use codecs browsers can't play, such as AC3 audio or legacy MPEG-4 video. Ovideo includes a browser build of FFmpeg that converts them to MP4 on your computer: compatible streams are copied untouched, only incompatible ones are re-encoded, and embedded text subtitles come along.</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">How to use it</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>Choose Open Videos and pick the file to convert.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>If your browser can't play it, the player offers Convert to MP4 and play. You can also convert any time from Subtitles, segment loop &amp; tools.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>The result plays as soon as it's ready. Choose Download MP4 to save it.</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">Questions</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">Is my file uploaded?</h4><p class="mt-2 leading-relaxed text-muted-foreground">No. Conversion runs in your browser. The first conversion downloads a 32 MB engine from this site, which your browser then caches.</p></div>
+            <div class="py-5"><h4 class="font-medium">How long does it take?</h4><p class="mt-2 leading-relaxed text-muted-foreground">When streams can be copied it usually takes seconds. Re-encoding video, for example legacy codecs in AVI files, is much slower and depends on the video's length and your computer.</p></div>
+            <div class="py-5"><h4 class="font-medium">Is there a size limit?</h4><p class="mt-2 leading-relaxed text-muted-foreground">The result is held in browser memory, so files larger than about 2 GB may fail for lack of memory.</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="More tools">
+          <h3 class="text-sm font-semibold text-muted-foreground">More tools</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/">Online video player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/m3u8-player/">M3U8 player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ts-player/">TS player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/local-video-player/">Local video player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ab-repeat-player/">A-B repeat player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ai-subtitle-generator/">AI subtitle generator</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/convert-to-mp4/" hreflang="zh-CN">中文</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

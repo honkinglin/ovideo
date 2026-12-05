@@ -76,11 +76,13 @@ export type VideoPlayerMessages = {
     importing: string; imported: string; previous: string; next: string; remove: string; search: string
     repeat: string; repeatOff: string; repeatAll: string; repeatOne: string; localHint: string
     update: string; updateReady: string; later: string; updateFailed: string
+    copyLink: string; linkCopied: string; copyFailed: string; launchInvalid: string
   }
 
   app: {
     title: string
     subtitle: string
+    privacy: string
     controlPanelTitle: string
   }
   toolbar: ToolbarMessages
@@ -107,10 +109,12 @@ const translations: Record<Language, VideoPlayerMessages> = {
       importing: "正在读取文件夹…", imported: "已导入 {added} 个，跳过 {skipped} 个（重复或非视频），读取失败 {failed} 个。",
       previous: "上一集", next: "下一集", remove: "移除", search: "搜索视频或路径", repeat: "循环模式", repeatOff: "顺序播放", repeatAll: "列表循环", repeatOne: "单集循环",
       localHint: "本地文件重新选择后可恢复进度；在线列表会保存在此浏览器。", update: "保存进度并更新", updateReady: "新版本已就绪，可稍后更新，避免打断播放。", later: "稍后", updateFailed: "更新失败，请稍后重试。",
+      copyLink: "复制播放链接", linkCopied: "播放链接已复制，打开即可播放此视频。", copyFailed: "无法自动复制，请手动复制：{link}", launchInvalid: "打开的链接无效，仅支持 HTTP/HTTPS 视频地址。",
     },
     app: {
       title: "在线视频播放器",
-      subtitle: "加载本地文件或在线链接，管理播放列表，并自定义播放倍速。",
+      subtitle: "无需安装 App，打开即可播放本地视频、MP4 直链和 M3U8 流。",
+      privacy: "本地视频只在你的浏览器中播放，不会上传到任何服务器。",
       controlPanelTitle: "媒体控制台",
     },
     toolbar: {
@@ -119,8 +123,8 @@ const translations: Record<Language, VideoPlayerMessages> = {
       addLink: "添加链接",
       clearList: "清空列表",
       linkDialogTitle: "添加视频链接",
-      linkDialogDescription: "请输入 HTTP/HTTPS 视频资源直链，不是视频网站页面地址。",
-      linkPlaceholder: "https://example.com/video.mp4",
+      linkDialogDescription: "请输入 HTTP/HTTPS 视频直链（MP4、WebM、TS 或 M3U8 等），不是视频网站页面地址。资源需允许跨域访问。",
+      linkPlaceholder: "https://example.com/video.mp4 或 .m3u8",
       linkInputLabel: "视频地址",
       confirm: "确认添加",
       cancel: "取消",
@@ -188,11 +192,13 @@ const translations: Record<Language, VideoPlayerMessages> = {
       importing: "Reading folder…", imported: "Imported {added}; skipped {skipped} (duplicate or non-video); failed to read {failed}.",
       previous: "Previous", next: "Next", remove: "Remove", search: "Search videos or paths", repeat: "Repeat mode", repeatOff: "In order", repeatAll: "Repeat all", repeatOne: "Repeat one",
       localHint: "Reselect local files to resume progress. Online playlists are saved in this browser.", update: "Save progress and update", updateReady: "An update is ready. You can update later to avoid interrupting playback.", later: "Later", updateFailed: "Update failed. Please try again later.",
+      copyLink: "Copy playback link", linkCopied: "Link copied. Opening it plays this video.", copyFailed: "Unable to copy automatically. Copy this link: {link}", launchInvalid: "The opened link is invalid. Only HTTP/HTTPS video URLs are supported.",
     },
     app: {
       title: "Online Video Player",
       subtitle:
-        "Load local files or remote links, manage your playlist, and fine-tune playback speed.",
+        "No app to install. Play local videos, direct MP4 links and M3U8 streams right in your browser.",
+      privacy: "Local videos play entirely in your browser and are never uploaded to any server.",
       controlPanelTitle: "Media Console",
     },
     toolbar: {
@@ -201,8 +207,8 @@ const translations: Record<Language, VideoPlayerMessages> = {
       addLink: "Add Link",
       clearList: "Clear Playlist",
       linkDialogTitle: "Add Video Link",
-      linkDialogDescription: "Enter a direct HTTP/HTTPS media URL, not a video website page.",
-      linkPlaceholder: "https://example.com/video.mp4",
+      linkDialogDescription: "Enter a direct HTTP/HTTPS media URL (MP4, WebM, TS, M3U8, etc.), not a video website page. The server must allow cross-origin access.",
+      linkPlaceholder: "https://example.com/video.mp4 or .m3u8",
       linkInputLabel: "Video URL",
       confirm: "Add",
       cancel: "Cancel",

@@ -22,7 +22,9 @@
 ### 🎯 Core Functionality
 - **📁 Local File Support** - Import single or multiple video files with automatic playlist generation
 - **🗂️ Folder Import** - Bulk import entire directories while preserving relative paths
-- **🌐 Remote Streaming** - Add online video URLs (HTTP/HTTPS) and mix with local files
+- **🌐 Remote Streaming** - Add online video URLs (HTTP/HTTPS), including **M3U8/HLS** streams, and mix with local files
+- **🔒 Private by Design** - Local videos play entirely in the browser and are never uploaded
+- **🔗 Share Links** - `?url=<video URL>` opens and plays a remote video; the player can copy such a link for the current video
 - **📋 Playlist Management** - Quick switching between playlist items with current item highlighting
 - **⚡ Playback Controls** - Variable speed playback (0.5x - 2x) with consistent cross-platform experience
 
@@ -32,7 +34,7 @@
 - **📱 Responsive Design** - Optimized for desktop and mobile devices
 - **🎪 Drag & Drop** - Intuitive file dropping interface
 - **🔄 Modern UI** - Built with shadcn/ui and Radix Primitives
-- **📲 PWA Support** - Installable as a native app with offline capabilities
+- **📲 PWA Support** - Installable as a native app with offline capabilities; the installed app can be chosen as the system "Open with" video player (Chromium desktop) and receives shared video links (Android)
 
 ## 🚀 Getting Started
 
@@ -124,7 +126,7 @@ src/
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS with CSS Variables
 - **UI Components**: shadcn/ui + Radix UI Primitives
-- **Video Processing**: mpegts.js for MPEG-TS support
+- **Video Processing**: hls.js for HLS (M3U8), mpegts.js for MPEG-TS
 - **Icons**: Lucide React
 - **State Management**: React Hooks (useState, useReducer)
 - **PWA**: Vite PWA Plugin with Workbox for Service Worker and caching
@@ -162,16 +164,21 @@ The built files will be in the `dist/` directory, ready for deployment to any st
 <details>
 <summary><strong>GitHub Pages</strong></summary>
 
-1. Install gh-pages: `npm install --save-dev gh-pages`
-2. Add deploy script to package.json:
-   ```json
-   "scripts": {
-     "deploy": "gh-pages -d dist"
-   }
-   ```
-3. Run: `npm run build && npm run deploy`
+`.github/workflows/deploy-gh-pages.yml` builds and publishes on every push to `main`. Configure it with repository variables (Settings → Secrets and variables → Actions → Variables):
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `VITE_BASE` | Base path of the app | `/ovideo/` |
+| `VITE_SITE_URL` | Public root URL with trailing slash (canonical and social preview tags) | `https://<owner>.github.io/ovideo/` |
+| `PAGES_CNAME` | Custom domain, e.g. `ovideo.example.com` (then set `VITE_BASE=/`) | none |
+| `VITE_PLAUSIBLE_DOMAIN` / `VITE_PLAUSIBLE_SRC` | Enable Plausible analytics | off |
+| `VITE_UMAMI_WEBSITE_ID` / `VITE_UMAMI_SRC` | Enable Umami analytics | off |
 
 </details>
+
+### Build-time settings
+
+`.env` holds the default `VITE_SITE_URL`. Any variable above can be set in the environment of `npm run build` on other hosts as well. Analytics load only in production builds and only when configured; they record page views, never file names or video URLs.
 
 ## 📄 License
 
@@ -182,6 +189,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [shadcn/ui](https://ui.shadcn.com/) for the beautiful UI components
 - [Radix UI](https://www.radix-ui.com/) for accessible primitives
 - [Lucide](https://lucide.dev/) for the icon system
+- [hls.js](https://github.com/video-dev/hls.js) for HLS support
 - [mpegts.js](https://github.com/xqq/mpegts.js) for MPEG-TS support
 
 ---
@@ -193,7 +201,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Playback and storage notes
 
-- Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules; HLS/DASH adapters are not included.
+- Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). DASH is not supported.
 - Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume; the app does not retain file access or store video bytes.
 - Remote URLs (including any query parameters) and the latest 200 progress entries are saved in browser localStorage. Clearing the playlist removes saved remote URLs; clearing site data removes all history and preferences.
 - Storage failures do not prevent playback. Videos within three seconds of the end restart from the beginning.

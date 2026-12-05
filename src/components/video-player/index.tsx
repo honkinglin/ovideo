@@ -2,7 +2,7 @@ import { type ChangeEventHandler, useCallback, useRef, useState } from "react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Languages, Moon, Sun } from "lucide-react"
+import { Languages, Link2, Moon, ShieldCheck, Sun } from "lucide-react"
 
 import { MediaToolbar } from "./controls-toolbar"
 import { PlaybackInfo } from "./playback-info"
@@ -22,10 +22,13 @@ import { StudyTools } from "./study-tools"
 import { useSegmentLoop } from "./hooks/use-segment-loop"
 import { usePlayerShortcuts } from "./hooks/use-player-shortcuts"
 import { Logo } from "./logo"
+import { useLaunchSources } from "./hooks/use-launch-sources"
+import { buildShareLink } from "./launch"
 
 export function VideoPlayer() {
   const [importSummary, setImportSummary] = useState<{ added: number; skipped: number; failed: number } | null>(null)
   const [shortcutNotice, setShortcutNotice] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
   const [repeat, setRepeat] = useState("off")
   // Ref for the main video element
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -99,19 +102,36 @@ export function VideoPlayer() {
     [addLocalFiles, selectVideo, stopPlayback],
   )
 
+  // Open a remote URL added from outside the dialog (deep link or share target)
+  const openRemote = useCallback((url: string) => {
+    const item = addRemoteSource(url)
+    if (!item) return false
+    selectVideo(item.id)
+    stopPlayback()
+    return true
+  }, [addRemoteSource, selectVideo, stopPlayback])
+
+  useLaunchSources({
+    onUrl: openRemote,
+    onInvalidUrl: () => setNotice(messages.feedback.launchInvalid),
+    onFiles: (files, failed) => addFilesAndStop(files, undefined, failed),
+  })
+
+  const copyShareLink = useCallback(() => {
+    if (currentItem?.source !== "remote" || !currentItem.src) return
+    const link = buildShareLink(currentItem.src)
+    const copied = navigator.clipboard?.writeText(link) ?? Promise.reject(new Error("clipboard"))
+    copied.then(
+      () => setNotice(messages.feedback.linkCopied),
+      () => setNotice(messages.feedback.copyFailed.replace("{link}", link)),
+    )
+  }, [currentItem, messages.feedback])
+
   // Dialog logic for adding remote video URLs
   const urlDialog = useUrlDialog({
     errors: messages.urlErrors,
-    onSubmit: (normalized) => {
-      const item = addRemoteSource(normalized)
-      if (!item) {
-        return false
-      }
-      // Always switch to the newly added remote video
-      selectVideo(item.id)
-      stopPlayback()
-      return true
-    },
+    // Always switch to the newly added remote video
+    onSubmit: openRemote,
   })
 
   // Dialog logic for clearing the playlist
@@ -224,7 +244,11 @@ export function VideoPlayer() {
       </header>
 
       <UpdateNotice messages={messages.feedback} onBeforeUpdate={stopPlayback} />
-      <p className="text-xs text-muted-foreground">{messages.feedback.localHint}</p>
+      <div className="space-y-1 text-xs text-muted-foreground">
+        <p className="flex items-center gap-1.5 font-medium text-foreground"><ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{messages.app.privacy}</p>
+        <p>{messages.feedback.localHint}</p>
+      </div>
+      {notice && <p role="status" className="break-all text-sm">{notice}</p>}
       {(isImporting || importSummary) && <p role="status" className="text-sm">{isImporting ? messages.feedback.importing : messages.feedback.imported.replace("{added}", String(importSummary?.added)).replace("{skipped}", String(importSummary?.skipped)).replace("{failed}", String(importSummary?.failed))}</p>}
       <Card className="flex flex-1 flex-col shadow-[0_8px_32px_0_rgba(99,102,241,0.18)] z-10 min-h-0">
         <CardHeader className="border-b border-border pb-4 flex-shrink-0">
@@ -276,6 +300,7 @@ export function VideoPlayer() {
                 <select className="rounded border bg-background p-2 text-sm" aria-label={messages.feedback.repeat} value={repeat} onChange={(event) => setRepeat(event.target.value)}>
                   <option value="off">{messages.feedback.repeatOff}</option><option value="all">{messages.feedback.repeatAll}</option><option value="one">{messages.feedback.repeatOne}</option>
                 </select>
+                {currentItem?.source === "remote" && <Button variant="outline" size="sm" onClick={copyShareLink}><Link2 className="mr-1.5 h-4 w-4" aria-hidden="true" />{messages.feedback.copyLink}</Button>}
               </div>
               <StudyTools key={currentId ?? "empty"} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
               {shortcutNotice && <p role="status" className="text-xs text-muted-foreground">{messages.study.fullscreenError}</p>}

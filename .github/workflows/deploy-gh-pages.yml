@@ -24,13 +24,19 @@ jobs:
       - name: Lint and test
         run: npm run lint && npm test
 
-      - name: Set VITE_BASE for GitHub Pages
-        run: echo "VITE_BASE=/ovideo/" >> $GITHUB_ENV
-
+      # Defaults target https://<owner>.github.io/ovideo/. For a custom domain set the
+      # repository variables PAGES_CNAME (e.g. ovideo.example.com), VITE_BASE=/ and
+      # VITE_SITE_URL=https://ovideo.example.com/ . Analytics turn on when
+      # VITE_PLAUSIBLE_DOMAIN or VITE_UMAMI_WEBSITE_ID is set.
       - name: Build project for GitHub Pages
         run: npm run build
         env:
-          VITE_BASE: ${{ env.VITE_BASE }}
+          VITE_BASE: ${{ vars.VITE_BASE || '/ovideo/' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/ovideo/', github.repository_owner) }}
+          VITE_PLAUSIBLE_DOMAIN: ${{ vars.VITE_PLAUSIBLE_DOMAIN }}
+          VITE_PLAUSIBLE_SRC: ${{ vars.VITE_PLAUSIBLE_SRC }}
+          VITE_UMAMI_WEBSITE_ID: ${{ vars.VITE_UMAMI_WEBSITE_ID }}
+          VITE_UMAMI_SRC: ${{ vars.VITE_UMAMI_SRC }}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
@@ -38,3 +44,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+          cname: ${{ vars.PAGES_CNAME }}

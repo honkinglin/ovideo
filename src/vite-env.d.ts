@@ -16,3 +16,22 @@ declare module 'virtual:pwa-register/react' {
     updateServiceWorker: (reloadPage?: boolean) => Promise<void>
   }
 }
+// File Handling API (installed PWA "Open with"), Chromium only.
+interface LaunchParams {
+  readonly targetURL?: string
+  readonly files: readonly FileSystemFileHandle[]
+}
+interface LaunchQueue {
+  setConsumer(consumer: (params: LaunchParams) => void | Promise<void>): void
+}
+interface Window {
+  readonly launchQueue?: LaunchQueue
+}
+
+interface ImportMetaEnv {
+  readonly VITE_SITE_URL?: string
+  readonly VITE_PLAUSIBLE_DOMAIN?: string
+  readonly VITE_PLAUSIBLE_SRC?: string
+  readonly VITE_UMAMI_WEBSITE_ID?: string
+  readonly VITE_UMAMI_SRC?: string
+}

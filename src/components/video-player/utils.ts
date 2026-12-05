@@ -3,13 +3,14 @@ import type { VideoItem } from "./types"
 export const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
 
 const TRANSPORT_STREAM_REGEX = /\.(ts|m2ts|mts)$/i
+const HLS_REGEX = /\.m3u8?$/i
 
-export function isTransportStreamSource(item: VideoItem | null) {
+function sourceMatches(item: VideoItem | null, pattern: RegExp) {
   if (!item) return false
-  if (item.name && TRANSPORT_STREAM_REGEX.test(item.name)) {
+  if (item.name && pattern.test(item.name)) {
     return true
   }
-  if (item.relativePath && TRANSPORT_STREAM_REGEX.test(item.relativePath)) {
+  if (item.relativePath && pattern.test(item.relativePath)) {
     return true
   }
   const src = item.src ?? ""
@@ -17,9 +18,18 @@ export function isTransportStreamSource(item: VideoItem | null) {
     const pathname = src.split(/[?#]/)[0]
     const segments = pathname.split("/")
     const lastSegment = segments[segments.length - 1] ?? ""
-    return TRANSPORT_STREAM_REGEX.test(lastSegment)
+    return pattern.test(lastSegment)
   }
-  return TRANSPORT_STREAM_REGEX.test(src)
+  return pattern.test(src)
+}
+
+export function isTransportStreamSource(item: VideoItem | null) {
+  return sourceMatches(item, TRANSPORT_STREAM_REGEX)
+}
+
+/** HLS playlists are only playable from URLs; segments resolve relative to the playlist. */
+export function isHlsSource(item: VideoItem | null) {
+  return item?.source === "remote" && sourceMatches(item, HLS_REGEX)
 }
 
 export function isTransportStreamFile(file: File) {

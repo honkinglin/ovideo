@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react"
+import { normalizeVideoUrl } from "../launch"
 
 type UseUrlDialogOptions = {
   onSubmit: (normalizedUrl: string) => boolean
@@ -38,30 +39,12 @@ export function useUrlDialog({ onSubmit, errors }: UseUrlDialogOptions) {
 
   // Validate and submit URL
   const handleConfirm = useCallback(() => {
-    const trimmed = value.trim()
-    if (!trimmed) {
-      setError(errors.empty)
+    const result = normalizeVideoUrl(value)
+    if (!result.ok) {
+      setError(errors[result.error])
       return
     }
-    if (!/^https?:\/\//i.test(trimmed)) {
-      setError(errors.protocol)
-      return
-    }
-    if (/\s/.test(trimmed)) {
-      setError(errors.invalid)
-      return
-    }
-
-    let normalized: string
-    try {
-      const url = new URL(trimmed)
-      if (!url.hostname || url.username || url.password) throw new Error("Invalid URL")
-      normalized = url.href
-    } catch {
-      setError(errors.invalid)
-      return
-    }
-    const submitted = onSubmit(normalized)
+    const submitted = onSubmit(result.url)
     if (!submitted) {
       return
     }
@@ -69,7 +52,7 @@ export function useUrlDialog({ onSubmit, errors }: UseUrlDialogOptions) {
     setIsOpen(false)
     setValue("")
     setError(null)
-  }, [errors.empty, errors.invalid, errors.protocol, onSubmit, value])
+  }, [errors, onSubmit, value])
 
   return {
     isOpen,

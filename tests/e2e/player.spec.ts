@@ -176,3 +176,38 @@ test("playlist sorting, undo, search feedback and history management preserve pl
   expect(await page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeLessThan(3)
   await page.screenshot({ path: `test-results/playlist-${test.info().project.name}.png`, fullPage: true })
 })
+
+test("plays an M3U8 stream opened from a share link and copies a share link", async ({ page, context }) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  const playlist = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:12\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:12.0,\nsegment0.ts\n#EXT-X-ENDLIST\n"
+  await page.route("https://media.test/**", (route) => route.request().url().endsWith(".m3u8")
+    ? route.fulfill({ status: 200, contentType: "application/vnd.apple.mpegurl", body: playlist, headers: { "access-control-allow-origin": "*" } })
+    : route.fulfill({ status: 200, contentType: "video/mp2t", path: "tests/fixtures/sample.ts", headers: { "access-control-allow-origin": "*" } }))
+  const stream = "https://media.test/live/index.m3u8"
+  await page.goto(`/?url=${encodeURIComponent(stream)}`)
+  await expect(page.getByRole("button", { name: "index.m3u8 在线视频", exact: true })).toBeVisible()
+  expect(new URL(page.url()).search).toBe("")
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
+  await page.locator("video").evaluate((video: HTMLVideoElement) => video.play())
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0)
+  await expect(page.getByText("本地视频只在你的浏览器中播放")).toBeVisible()
+
+  if (test.info().project.name === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    await page.getByRole("button", { name: "复制播放链接" }).click()
+    await expect(page.getByText("播放链接已复制")).toBeVisible()
+    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    expect(new URL(copied).searchParams.get("url")).toBe(stream)
+  }
+  // The share link was consumed: reloading restores the saved item without adding it again.
+  await page.reload()
+  await expect(page.getByText("1 个视频")).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test("an invalid share link shows a notice instead of adding it", async ({ page }) => {
+  await page.goto("/?url=javascript%3Aalert(1)")
+  await expect(page.getByText("打开的链接无效")).toBeVisible()
+  await expect(page.getByText("0 个视频")).toBeVisible()
+})

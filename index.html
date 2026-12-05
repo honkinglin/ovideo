@@ -4,41 +4,48 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- SEO Keywords -->
+    <!-- SEO. %VITE_SITE_URL% is the deployed root URL with a trailing slash (see .env). -->
     <meta
       name="keywords"
-      content="视频播放器,在线播放,playlist,远程视频,本地视频,Ovideo,web video player,media player"
+      content="在线视频播放器,在线播放本地视频,m3u8在线播放,HLS播放器,TS播放器,无需安装,web video player,online video player,m3u8 player,hls player,play local video online"
     />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
 
     <!-- Open Graph Meta -->
-    <meta property="og:title" content="Ovideo - Modern Web Video Player" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:title" content="Ovideo - Play Any Video in Your Browser" />
     <meta
       property="og:description"
-      content="A feature-rich online video player with playlist management and playback controls"
+      content="Free online video player. Play local videos, MP4 links and M3U8/HLS streams with no app to install. Local files never leave your device."
     />
-    <meta property="og:image" content="logo.svg" />
-    <meta property="og:url" content="https://ovideo.vercel.app" />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
 
     <!-- Twitter Card Meta -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ovideo - Modern Web Video Player" />
+    <meta name="twitter:title" content="Ovideo - Play Any Video in Your Browser" />
     <meta
       name="twitter:description"
-      content="A feature-rich online video player with playlist management and playback controls"
+      content="Free online video player. Play local videos, MP4 links and M3U8/HLS streams with no app to install. Local files never leave your device."
     />
-    <meta name="twitter:image" content="logo.svg" />
+    <meta name="twitter:image" content="%VITE_SITE_URL%og-image.png" />
 
-    <!-- Structured Data: Product -->
+    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Ovideo",
-        "operatingSystem": "Web",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern browser with HTML5 video",
         "applicationCategory": "MultimediaApplication",
-        "description": "A feature-rich online video player with playlist management and playback controls.",
-        "image": "logo.svg",
-        "url": "https://ovideo.vercel.app",
+        "description": "Free online video player for local files, direct video links and M3U8/HLS streams. Local files play in the browser and are never uploaded.",
+        "image": "%VITE_SITE_URL%og-image.png",
+        "url": "%VITE_SITE_URL%",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {
           "@type": "Person",
           "name": "kyrie"
@@ -50,7 +57,7 @@
     <meta name="theme-color" content="#6366f1" />
     <meta
       name="description"
-      content="A feature-rich online video player with playlist management and playback controls"
+      content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链和 M3U8/HLS 流，本地文件不会上传。Free online player for local videos, MP4 links and M3U8 streams."
     />
 
     <!-- Apple Touch Icon -->
@@ -67,7 +74,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="application-name" content="Ovideo" />
 
-    <title>Ovideo - Modern Web Video Player</title>
+    <title>Ovideo - 在线视频播放器 | 本地视频、M3U8 在线播放，无需安装</title>
     <script>
       (() => {
         try {

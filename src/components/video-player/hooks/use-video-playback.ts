@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { isTransportStreamSource } from "../utils"
+import type HlsType from "hls.js"
+import { isHlsSource, isTransportStreamSource } from "../utils"
 import { readStorage, writeStorage } from "../storage"
 import { HISTORY_CLEARED_EVENT, HISTORY_KEY, historyKey, readHistory, savePosition } from "../history"
 import type { MpegtsModule, VideoItem } from "../types"
@@ -37,6 +38,7 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
     if (!video || !currentItem) return
     let active = true
     let player: ReturnType<MpegtsModule["createPlayer"]> | undefined
+    let hls: HlsType | undefined
     let lastSave = 0
     let metadataLoaded = false
     const key = historyKey(currentItem)
@@ -102,6 +104,26 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
           player.on?.(mpegts.Events?.ERROR ?? "error", (type) => fail(type === "NetworkError" ? "network" : "decode"))
           player.attachMediaElement(video)
           player.load()
+        } else if (isHlsSource(currentItem)) {
+          const { default: Hls } = await import("hls.js")
+          if (!active) return
+          if (Hls.isSupported()) {
+            const engine = new Hls({ enableWorker: true })
+            hls = engine
+            let recoveredMedia = false
+            engine.on(Hls.Events.ERROR, (_event, data) => {
+              if (!data.fatal) return
+              // hls.js can usually recover one fatal media error by rebuilding the source buffer.
+              if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recoveredMedia) { recoveredMedia = true; engine.recoverMediaError(); return }
+              fail(data.type === Hls.ErrorTypes.NETWORK_ERROR ? "network" : data.type === Hls.ErrorTypes.MEDIA_ERROR ? "decode" : "unknown")
+            })
+            engine.loadSource(src)
+            engine.attachMedia(video)
+          } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+            // Safari on older iOS has no MediaSource but plays HLS natively.
+            video.src = src
+            video.load()
+          } else fail("unsupported")
         } else {
           video.src = src
           video.load()
@@ -118,6 +140,7 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
       window.removeEventListener("storage", onStorage)
       video.pause()
       if (player) { player.detachMediaElement(); player.destroy() }
+      hls?.destroy()
       video.removeAttribute("src")
       video.load()
     }

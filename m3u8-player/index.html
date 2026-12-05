@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-lang="zh" data-heading="M3U8 在线播放器">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>M3U8 在线播放器 - 免费播放 HLS 直播和点播流 | Ovideo</title>
+    <meta name="description" content="粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。" />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/m3u8-player/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/m3u8-player/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/m3u8-player/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/m3u8-player/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="M3U8 在线播放器 - 免费播放 HLS 直播和点播流 | Ovideo" />
+    <meta property="og:description" content="粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。" />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/m3u8-player/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="M3U8 在线播放器 - 免费播放 HLS 直播和点播流 | Ovideo" />
+    <meta name="twitter:description" content="粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。" />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/m3u8-player/","description":"粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么提示视频加载失败？","acceptedAnswer":{"@type":"Answer","text":"最常见的原因是视频服务器没有允许跨域访问（CORS），或者链接需要登录、已经过期。可以在浏览器开发者工具的网络面板里查看具体报错。"}},{"@type":"Question","name":"能播放直播流吗？","acceptedAnswer":{"@type":"Answer","text":"可以。直播和点播的 M3U8 都支持。"}},{"@type":"Question","name":"能把本地的 .m3u8 文件拖进来播放吗？","acceptedAnswer":{"@type":"Answer","text":"不能。M3U8 只是一个索引文件，里面的分片需要通过网址加载，请使用在线地址。如果你手里是 .ts 文件，可以直接用「打开视频」播放。"}},{"@type":"Question","name":"支持 DASH（.mpd）吗？","acceptedAnswer":{"@type":"Answer","text":"目前不支持。"}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-B6hFC1BY.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-D1USxyxA.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">粘贴 M3U8 地址，直接在浏览器里播放</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">把 .m3u8 地址粘贴进来，Ovideo 会用 hls.js 在浏览器里播放 HLS 直播或点播流；在不支持 MediaSource 的旧版 Safari 上则使用系统自带的 HLS 播放。适合测试流地址、看课程回放或直播。</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">使用方法</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>点页面顶部的「添加链接」。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>粘贴以 .m3u8 结尾的地址并确认。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>开始播放后，可以调倍速、截图、开画中画，或点「复制播放链接」发给别人，对方打开就能播放。</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">常见问题</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">为什么提示视频加载失败？</h4><p class="mt-2 leading-relaxed text-muted-foreground">最常见的原因是视频服务器没有允许跨域访问（CORS），或者链接需要登录、已经过期。可以在浏览器开发者工具的网络面板里查看具体报错。</p></div>
+            <div class="py-5"><h4 class="font-medium">能播放直播流吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">可以。直播和点播的 M3U8 都支持。</p></div>
+            <div class="py-5"><h4 class="font-medium">能把本地的 .m3u8 文件拖进来播放吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不能。M3U8 只是一个索引文件，里面的分片需要通过网址加载，请使用在线地址。如果你手里是 .ts 文件，可以直接用「打开视频」播放。</p></div>
+            <div class="py-5"><h4 class="font-medium">支持 DASH（.mpd）吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">目前不支持。</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="其他工具">
+          <h3 class="text-sm font-semibold text-muted-foreground">其他工具</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/">在线视频播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ts-player/">TS 视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/">本地视频在线播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ab-repeat-player/">视频 AB 循环播放</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/m3u8-player/" hreflang="en">English</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

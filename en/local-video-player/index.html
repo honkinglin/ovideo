@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-heading="Play local videos online">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>Play Local Videos Online - No Upload, Binge a Whole Folder | Ovideo</title>
+    <meta name="description" content="Play videos from your computer in the browser without uploading them. Import a folder and episodes are sorted automatically, progress resumes, and matching subtitles load on their own." />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/en/local-video-player/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/local-video-player/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/local-video-player/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/local-video-player/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Play Local Videos Online - No Upload, Binge a Whole Folder | Ovideo" />
+    <meta property="og:description" content="Play videos from your computer in the browser without uploading them. Import a folder and episodes are sorted automatically, progress resumes, and matching subtitles load on their own." />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/en/local-video-player/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Play Local Videos Online - No Upload, Binge a Whole Folder | Ovideo" />
+    <meta name="twitter:description" content="Play videos from your computer in the browser without uploading them. Import a folder and episodes are sorted automatically, progress resumes, and matching subtitles load on their own." />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/en/local-video-player/","description":"Play videos from your computer in the browser without uploading them. Import a folder and episodes are sorted automatically, progress resumes, and matching subtitles load on their own.","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I continue after closing the page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Progress is saved in your browser. Chrome and Edge also remember the folder you imported: choose Continue and allow access. Other browsers need you to select the files again."}},{"@type":"Question","name":"Are files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your browser reads the videos straight from your disk."}},{"@type":"Question","name":"Why won't some MKV or AVI files open?","acceptedAnswer":{"@type":"Answer","text":"Browsers only decode some codecs. AVI files, and MKV files using codecs such as HEVC or AC3, usually won't play; convert them to MP4 with another tool first."}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-B6hFC1BY.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-D1USxyxA.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Watch the videos on your computer, straight from the browser</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">No need to install a player for a few videos. Give Ovideo a file or a whole folder: it sorts the playlist by episode, remembers where you stopped in each one, and loads .srt subtitles that share a video's name.</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">How to use it</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>Choose Import Folder and pick the folder with your videos, or drag the folder onto the player.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>The playlist is sorted by episode, and .srt or .vtt subtitles with the same name are attached.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>Next time, in Chrome or Edge, choose Continue to reopen the same folder and pick up where you left off.</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">Questions</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">Can I continue after closing the page?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Yes. Progress is saved in your browser. Chrome and Edge also remember the folder you imported: choose Continue and allow access. Other browsers need you to select the files again.</p></div>
+            <div class="py-5"><h4 class="font-medium">Are files uploaded?</h4><p class="mt-2 leading-relaxed text-muted-foreground">No. Your browser reads the videos straight from your disk.</p></div>
+            <div class="py-5"><h4 class="font-medium">Why won't some MKV or AVI files open?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Browsers only decode some codecs. AVI files, and MKV files using codecs such as HEVC or AC3, usually won't play; convert them to MP4 with another tool first.</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="More tools">
+          <h3 class="text-sm font-semibold text-muted-foreground">More tools</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/">Online video player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/m3u8-player/">M3U8 player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ts-player/">TS player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ab-repeat-player/">A-B repeat player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/" hreflang="zh-CN">中文</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

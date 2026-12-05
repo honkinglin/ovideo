@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-heading="Online video player">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ovideo/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
+    <!--seo:head--><title>Ovideo - Online Video Player | Play Local Videos and M3U8 Streams, No Install</title>
+    <meta name="description" content="Free online video player. Play local videos, direct MP4 links and M3U8/HLS streams in your browser with no app to install. Local files are never uploaded. Playlists, resume, speed control, subtitles and A-B loop." />
+    <link rel="canonical" href="https://honkinglin.github.io/ovideo/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/" />
+    <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://honkinglin.github.io/ovideo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ovideo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Ovideo - Online Video Player | Play Local Videos and M3U8 Streams, No Install" />
+    <meta property="og:description" content="Free online video player. Play local videos, direct MP4 links and M3U8/HLS streams in your browser with no app to install. Local files are never uploaded. Playlists, resume, speed control, subtitles and A-B loop." />
+    <meta property="og:url" content="https://honkinglin.github.io/ovideo/en/" />
+    <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ovideo - Online Video Player | Play Local Videos and M3U8 Streams, No Install" />
+    <meta name="twitter:description" content="Free online video player. Play local videos, direct MP4 links and M3U8/HLS streams in your browser with no app to install. Local files are never uploaded. Playlists, resume, speed control, subtitles and A-B loop." />
+    <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/en/","description":"Free online video player. Play local videos, direct MP4 links and M3U8/HLS streams in your browser with no app to install. Local files are never uploaded. Playlists, resume, speed control, subtitles and A-B loop.","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my videos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your browser reads and plays local videos itself; Ovideo has no server that receives files."}},{"@type":"Question","name":"Which formats work?","acceptedAnswer":{"@type":"Answer","text":"Anything your browser can decode: MP4 (H.264), WebM, MOV and Ogg, plus MPEG-TS and M3U8/HLS through built-in engines. Whether an MKV plays depends on the codecs inside it."}},{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. You can still install Ovideo from your browser menu; in Chrome and Edge the installed app can then open video files directly."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The source code is public on GitHub."}}]}</script><!--/seo:head-->
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1B1F26" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/ovideo/icons/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ovideo" />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/ovideo/icons/icon-144x144.png" />
+    <meta name="msapplication-TileColor" content="#1B1F26" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Ovideo" />
+
+    <script>
+      (() => {
+        try {
+        const themeKey = "ovideo.preferences.theme";
+        const storedTheme = localStorage.getItem(themeKey);
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme =
+          storedTheme === "dark" || (storedTheme === null && prefersDark)
+            ? "dark"
+            : "light";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+
+        // Localized landing pages declare their language; it wins over the stored preference.
+        const pageLanguage = document.documentElement.dataset.pageLang;
+        const languageKey = "ovideo.preferences.language";
+        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
+        document.documentElement.lang =
+          storedLanguage === "en" ? "en" : "zh-CN";
+        } catch { /* Storage may be disabled. Keep document defaults. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ovideo/assets/index-B6hFC1BY.js"></script>
+    <link rel="stylesheet" crossorigin href="/ovideo/assets/index-D1USxyxA.css">
+  <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
+  <body class="min-h-screen bg-background text-foreground">
+    <div id="root"></div>
+    <!--seo:article--><article class="border-t border-border bg-background">
+      <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Open a video and watch, no app needed</h2>
+        <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">Ovideo is a video player that runs in your browser. Open a local video, a direct MP4 link or an M3U8 stream and start watching, with playlists, resume, speed control, external subtitles and A-B looping. Local files are read on your device and never uploaded.</p>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">How to use it</h3>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>Choose Open Videos to pick files, or drag files or a whole folder onto the player.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>To watch something online, choose Add Link and paste a direct video URL or an M3U8 address.</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>Switch videos from the playlist on the right. Progress saves automatically, so the same file resumes where you left off.</span></li>
+          </ol>
+        </section>
+        <section class="mt-12">
+          <h3 class="text-lg font-semibold">Questions</h3>
+          <div class="mt-2 divide-y divide-border">
+            <div class="py-5"><h4 class="font-medium">Are my videos uploaded?</h4><p class="mt-2 leading-relaxed text-muted-foreground">No. Your browser reads and plays local videos itself; Ovideo has no server that receives files.</p></div>
+            <div class="py-5"><h4 class="font-medium">Which formats work?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Anything your browser can decode: MP4 (H.264), WebM, MOV and Ogg, plus MPEG-TS and M3U8/HLS through built-in engines. Whether an MKV plays depends on the codecs inside it.</p></div>
+            <div class="py-5"><h4 class="font-medium">Do I need to install anything?</h4><p class="mt-2 leading-relaxed text-muted-foreground">No. You can still install Ovideo from your browser menu; in Chrome and Edge the installed app can then open video files directly.</p></div>
+            <div class="py-5"><h4 class="font-medium">Is it free?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Yes. The source code is public on GitHub.</p></div>
+          </div>
+        </section>
+        <nav class="mt-12 border-t border-border pt-8" aria-label="More tools">
+          <h3 class="text-sm font-semibold text-muted-foreground">More tools</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/m3u8-player/">M3U8 player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ts-player/">TS player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/local-video-player/">Local video player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ab-repeat-player/">A-B repeat player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/" hreflang="zh-CN">中文</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article><!--/seo:article-->
+  </body>
+</html>

@@ -80,4 +80,14 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ai-subtitle-generator/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ai-subtitle-generator/"/>
   </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/subtitle-translator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/subtitle-translator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/subtitle-translator/"/>
+  </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/en/subtitle-translator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/subtitle-translator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/subtitle-translator/"/>
+  </url>
 </urlset>

@@ -30,6 +30,7 @@ interface Window {
 
 interface ImportMetaEnv {
   readonly VITE_SITE_URL?: string
+  readonly VITE_VERCEL_ANALYTICS_ENABLED?: string
   readonly VITE_PLAUSIBLE_DOMAIN?: string
   readonly VITE_PLAUSIBLE_SRC?: string
   readonly VITE_UMAMI_WEBSITE_ID?: string

@@ -177,6 +177,7 @@ The built files will be in the `dist/` directory, ready for deployment to any st
 | `VITE_BASE` | Base path of the app | `/ovideo/` |
 | `VITE_SITE_URL` | Public root URL with trailing slash (canonical and social preview tags) | `https://<owner>.github.io/ovideo/` |
 | `PAGES_CNAME` | Custom domain, e.g. `ovideo.example.com` (then set `VITE_BASE=/`) | none |
+| `VITE_VERCEL_ANALYTICS_ENABLED` | Enable Vercel Web Analytics | off |
 | `VITE_PLAUSIBLE_DOMAIN` / `VITE_PLAUSIBLE_SRC` | Enable Plausible analytics | off |
 | `VITE_UMAMI_WEBSITE_ID` / `VITE_UMAMI_SRC` | Enable Umami analytics | off |
 

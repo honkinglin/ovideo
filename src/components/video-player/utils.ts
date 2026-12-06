@@ -4,6 +4,7 @@ export const PLAYBACK_SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]
 
 const TRANSPORT_STREAM_REGEX = /\.(ts|m2ts|mts)$/i
 const HLS_REGEX = /\.m3u8?$/i
+const DASH_REGEX = /\.mpd$/i
 
 function sourceMatches(item: VideoItem | null, pattern: RegExp) {
   if (!item) return false
@@ -30,6 +31,10 @@ export function isTransportStreamSource(item: VideoItem | null) {
 /** HLS playlists are only playable from URLs; segments resolve relative to the playlist. */
 export function isHlsSource(item: VideoItem | null) {
   return item?.source === "remote" && sourceMatches(item, HLS_REGEX)
+}
+
+export function isDashSource(item: VideoItem | null) {
+  return item?.source === "remote" && sourceMatches(item, DASH_REGEX)
 }
 
 export function isTransportStreamFile(file: File) {

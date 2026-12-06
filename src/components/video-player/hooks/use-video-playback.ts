@@ -1,12 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type HlsType from "hls.js"
-import { isHlsSource, isTransportStreamSource } from "../utils"
+import type { MediaPlayerClass } from "dashjs"
+import { isDashSource, isHlsSource, isTransportStreamSource } from "../utils"
 import { readStorage, writeStorage } from "../storage"
 import { HISTORY_CLEARED_EVENT, HISTORY_KEY, historyKey, readHistory, savePosition } from "../history"
 import type { MpegtsModule, VideoItem } from "../types"
 
 export type PlaybackStatus = "idle" | "loading" | "playing" | "paused" | "buffering" | "ended" | "error"
-export type PlaybackError = "unsupported" | "network" | "decode" | "unknown" | null
+export type PlaybackError = "unsupported" | "network" | "decode" | "protected" | "unknown" | null
+
+/** Sorts a dash.js error code into what the player can tell the viewer. */
+export function dashErrorKind(code: number): Exclude<PlaybackError, null> {
+  if (code === 24 || (code >= 100 && code < 200)) return "protected"
+  if (code === 23 || code === 34 || code === 35) return "unsupported"
+  if ((code >= 11 && code <= 19) || (code >= 25 && code <= 29)) return "network"
+  if (code === 10 || code === 31 || code === 32) return "unsupported"
+  return "decode"
+}
 const SETTINGS = "ovideo.playback.v1"
 type Settings = { rate: number; volume: number; muted: boolean }
 function settings(): Settings {
@@ -39,6 +49,7 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
     let active = true
     let player: ReturnType<MpegtsModule["createPlayer"]> | undefined
     let hls: HlsType | undefined
+    let dash: MediaPlayerClass | undefined
     let lastSave = 0
     let metadataLoaded = false
     const key = historyKey(currentItem)
@@ -124,6 +135,19 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
             video.src = src
             video.load()
           } else fail("unsupported")
+        } else if (isDashSource(currentItem)) {
+          const dashjs = await import("dashjs")
+          if (!active) return
+          if (!dashjs.supportsMediaSource()) { fail("unsupported"); return }
+          const engine = dashjs.MediaPlayer().create()
+          dash = engine
+          engine.updateSettings({ debug: { logLevel: dashjs.Debug.LOG_LEVEL_NONE } })
+          engine.on(dashjs.MediaPlayer.events.ERROR, (event) => {
+            const code = (event as { error?: { code?: number } }).error?.code
+            fail(typeof code === "number" ? dashErrorKind(code) : "unknown")
+          })
+          // autoplay off: the shared loadedmetadata handler restores the position and starts playback.
+          engine.initialize(video, src, false)
         } else {
           video.src = src
           video.load()
@@ -141,6 +165,7 @@ export function useVideoPlayback({ videoRef, currentItem, resolveItemSource }: {
       video.pause()
       if (player) { player.detachMediaElement(); player.destroy() }
       hls?.destroy()
+      dash?.destroy()
       video.removeAttribute("src")
       video.load()
     }

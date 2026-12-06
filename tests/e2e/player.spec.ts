@@ -207,6 +207,28 @@ test("plays an M3U8 stream opened from a share link and copies a share link", as
   expect(errors).toEqual([])
 })
 
+test("plays a DASH stream from an added link", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await page.route("https://media.test/vod/**", (route) => {
+    const file = new URL(route.request().url()).pathname.split("/").pop()!
+    route.fulfill({ status: 200, contentType: file.endsWith(".mpd") ? "application/dash+xml" : "video/mp4", path: `tests/fixtures/dash/${file}`, headers: { "access-control-allow-origin": "*" } })
+  })
+  await page.goto("/")
+  await page.getByRole("button", { name: "添加链接" }).click()
+  await page.getByRole("textbox").fill("https://media.test/vod/manifest.mpd")
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("button", { name: "manifest.mpd 在线视频", exact: true })).toBeVisible()
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.readyState)).toBeGreaterThanOrEqual(2)
+  await page.locator("video").evaluate((video: HTMLVideoElement) => { video.muted = true; return video.play() })
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0)
+  expect(await page.locator("video").evaluate((video: HTMLVideoElement) => Math.round(video.duration))).toBe(12)
+  // Seeking into the last segment loads it too.
+  await page.locator("video").evaluate((video: HTMLVideoElement) => { video.currentTime = 9 })
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(9)
+  expect(errors).toEqual([])
+})
+
 test("an invalid share link shows a notice instead of adding it", async ({ page }) => {
   await page.goto("/?url=javascript%3Aalert(1)")
   await expect(page.getByText("打开的链接无效")).toBeVisible()

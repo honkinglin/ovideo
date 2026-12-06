@@ -51,7 +51,7 @@ export default defineConfig({
       manifest: {
         name: 'Ovideo - Modern Web Video Player',
         short_name: 'Ovideo',
-        description: 'Play local videos, MP4 links and M3U8/HLS streams in your browser. No app to install; local files are never uploaded.',
+        description: 'Play local videos, MP4 links, M3U8/HLS and DASH streams in your browser. No app to install; local files are never uploaded.',
         theme_color: '#1B1F26',
         background_color: '#14171C',
         display: 'standalone',
@@ -117,8 +117,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         // Social preview image is only fetched by crawlers; keep it out of the offline cache.
-        // Heavy on-demand engines (speech worker, ffmpeg core) load only when a tool is used.
-        globIgnores: ['**/og-image.png', '**/transcribe.worker-*.js', '**/ffmpeg-core-*.js']
+        // Heavy on-demand engines (speech worker, ffmpeg core, dash.js) load only when used.
+        globIgnores: ['**/og-image.png', '**/transcribe.worker-*.js', '**/ffmpeg-core-*.js', '**/dash.all.min-*.js']
       },
       devOptions: {
         enabled: false
@@ -133,8 +133,8 @@ export default defineConfig({
     format: "es",
   },
   build: {
-    // hls.js (~600 kB) is loaded on demand only when an M3U8 URL is played.
-    chunkSizeWarningLimit: 650,
+    // hls.js (~600 kB) and dash.js (~830 kB) load on demand only when an M3U8 or MPD URL is played.
+    chunkSizeWarningLimit: 900,
   },
   resolve: {
     alias: {

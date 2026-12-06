@@ -92,7 +92,7 @@ export type VideoPlayerMessages = {
   }
 
   feedback: {
-    loading: string; buffering: string; unsupported: string; network: string; decode: string; unknown: string; retry: string
+    loading: string; buffering: string; unsupported: string; network: string; decode: string; protected: string; unknown: string; retry: string
     importing: string; imported: string; previous: string; next: string; remove: string; search: string
     repeat: string; repeatOff: string; repeatAll: string; repeatOne: string; localHint: string
     copyLink: string; linkCopied: string; copyFailed: string; launchInvalid: string
@@ -147,7 +147,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
     },
     feedback: {
       loading: "正在加载视频…", buffering: "正在缓冲…", unsupported: "浏览器无法播放此媒体或访问该资源，请检查视频编码和地址。",
-      network: "视频加载失败，请检查网络和资源地址后重试。", decode: "视频解码失败，文件可能损坏或编码不受支持。", unknown: "播放失败，请重试或选择其他视频。", retry: "重试",
+      network: "视频加载失败，请检查网络和资源地址后重试。", decode: "视频解码失败，文件可能损坏或编码不受支持。", protected: "这个视频有 DRM 版权保护，网页播放器无法播放，请在官方 App 或网站观看。", unknown: "播放失败，请重试或选择其他视频。", retry: "重试",
       importing: "正在读取文件夹…", imported: "已导入 {added} 个，跳过 {skipped} 个（重复或非视频），读取失败 {failed} 个。",
       previous: "上一集", next: "下一集", remove: "移除", search: "搜索视频或路径", repeat: "循环模式", repeatOff: "顺序播放", repeatAll: "列表循环", repeatOne: "单集循环",
       localHint: "本地文件重新选择后可恢复进度；在线列表会保存在此浏览器。",
@@ -167,7 +167,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       clearList: "清空列表",
       linkDialogTitle: "添加视频链接",
       linkDialogDescription: "请输入 HTTP/HTTPS 视频直链（MP4、WebM、TS 或 M3U8 等），不是视频网站页面地址。资源需允许跨域访问。",
-      linkPlaceholder: "https://example.com/video.mp4 或 .m3u8",
+      linkPlaceholder: "https://example.com/video.mp4、.m3u8 或 .mpd",
       linkInputLabel: "视频地址",
       confirm: "确认添加",
       cancel: "取消",
@@ -259,7 +259,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
     },
     feedback: {
       loading: "Loading video…", buffering: "Buffering…", unsupported: "This media cannot be played or accessed. Check the codec and resource URL.",
-      network: "Unable to load video. Check your connection and resource URL.", decode: "Decoding failed. The file may be damaged or use an unsupported codec.", unknown: "Playback failed. Retry or choose another video.", retry: "Retry",
+      network: "Unable to load video. Check your connection and resource URL.", decode: "Decoding failed. The file may be damaged or use an unsupported codec.", protected: "This video is DRM-protected and can't be played in a web player. Watch it in the official app or site.", unknown: "Playback failed. Retry or choose another video.", retry: "Retry",
       importing: "Reading folder…", imported: "Imported {added}; skipped {skipped} (duplicate or non-video); failed to read {failed}.",
       previous: "Previous", next: "Next", remove: "Remove", search: "Search videos or paths", repeat: "Repeat mode", repeatOff: "In order", repeatAll: "Repeat all", repeatOne: "Repeat one",
       localHint: "Reselect local files to resume progress. Online playlists are saved in this browser.",
@@ -280,7 +280,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       clearList: "Clear Playlist",
       linkDialogTitle: "Add Video Link",
       linkDialogDescription: "Enter a direct HTTP/HTTPS media URL (MP4, WebM, TS, M3U8, etc.), not a video website page. The server must allow cross-origin access.",
-      linkPlaceholder: "https://example.com/video.mp4 or .m3u8",
+      linkPlaceholder: "https://example.com/video.mp4, .m3u8 or .mpd",
       linkInputLabel: "Video URL",
       confirm: "Add",
       cancel: "Cancel",

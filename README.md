@@ -22,7 +22,7 @@
 ### 🎯 Core Functionality
 - **📁 Local File Support** - Import single or multiple video files with automatic playlist generation
 - **🗂️ Folder Import** - Bulk import entire directories while preserving relative paths
-- **🌐 Remote Streaming** - Add online video URLs (HTTP/HTTPS), including **M3U8/HLS** streams, and mix with local files
+- **🌐 Remote Streaming** - Add online video URLs (HTTP/HTTPS), including **M3U8/HLS** and **DASH (.mpd)** streams, and mix with local files
 - **🔒 Private by Design** - Local videos play entirely in the browser and are never uploaded
 - **🔗 Share Links** - `?url=<video URL>` opens and plays a remote video; the player can copy such a link for the current video
 - **📋 Playlist Management** - Quick switching between playlist items with current item highlighting
@@ -131,7 +131,7 @@ src/
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS with CSS Variables
 - **UI Components**: shadcn/ui + Radix UI Primitives
-- **Video Processing**: hls.js for HLS (M3U8), mpegts.js for MPEG-TS
+- **Video Processing**: hls.js for HLS (M3U8), dash.js for MPEG-DASH (MPD), mpegts.js for MPEG-TS
 - **Icons**: Lucide React
 - **State Management**: React Hooks (useState, useReducer)
 - **PWA**: Vite PWA Plugin with Workbox for Service Worker and caching
@@ -206,11 +206,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Landing pages and SEO
 
-`seo/pages.ts` holds the copy for the home page and the format landing pages (`/m3u8-player/`, `/ts-player/`, `/local-video-player/`, `/ab-repeat-player/`), each in Chinese (root) and English (`/en/…`). The `ovideo-seo-pages` plugin in `vite.config.ts` renders each page's title, description, canonical and hreflang links, Open Graph tags and FAQ structured data, plus a crawlable article below the player, and emits `sitemap.xml` and `robots.txt`. A localized page opens the player in its language and uses its own `<h1>`. Note that crawlers read `robots.txt` only at a domain root, so the generated file takes effect with a custom domain.
+`seo/pages.ts` holds the copy for the home page and the format landing pages (`/m3u8-player/`, `/dash-player/`, `/ts-player/`, `/local-video-player/`, `/ab-repeat-player/`, `/convert-to-mp4/`, `/ai-subtitle-generator/`), each in Chinese (root) and English (`/en/…`). The `ovideo-seo-pages` plugin in `vite.config.ts` renders each page's title, description, canonical and hreflang links, Open Graph tags and FAQ structured data, plus a crawlable article below the player, and emits `sitemap.xml` and `robots.txt`. A localized page opens the player in its language and uses its own `<h1>`. Note that crawlers read `robots.txt` only at a domain root, so the generated file takes effect with a custom domain.
 
 ## Playback and storage notes
 
-- Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). DASH is not supported.
+- Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). URLs ending in `.mpd` play through dash.js (MediaSource, or ManagedMediaSource on iOS 17.1+); DRM-protected streams are reported as unplayable.
 - Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume. Where the File System Access API exists (Chromium desktop), Import Folder uses the system folder picker and stores only the folder handle in IndexedDB so it can be reopened later, after the browser grants permission again; video bytes are never stored.
 - Frame snapshots of remote videos need the server to allow CORS; local videos always work.
 - Media tools work on local files only. The ffmpeg.wasm engine (~32 MB, single-threaded so no cross-origin isolation headers are needed) and the ONNX runtime are served from this site and fetched on first use, not precached. The Whisper model (`onnx-community/whisper-base`, ~80 MB) is downloaded from the Hugging Face hub on first use; audio and video never leave the device. Conversion output is held in memory, so very large files (over ~2 GB) can fail.

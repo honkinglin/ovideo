@@ -95,7 +95,6 @@ export type VideoPlayerMessages = {
     loading: string; buffering: string; unsupported: string; network: string; decode: string; unknown: string; retry: string
     importing: string; imported: string; previous: string; next: string; remove: string; search: string
     repeat: string; repeatOff: string; repeatAll: string; repeatOne: string; localHint: string
-    update: string; updateReady: string; later: string; updateFailed: string
     copyLink: string; linkCopied: string; copyFailed: string; launchInvalid: string
     folderDenied: string; subtitlesMatched: string; snapshotSaved: string; snapshotBlocked: string; snapshotUnavailable: string; pipFailed: string
   }
@@ -151,7 +150,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       network: "视频加载失败，请检查网络和资源地址后重试。", decode: "视频解码失败，文件可能损坏或编码不受支持。", unknown: "播放失败，请重试或选择其他视频。", retry: "重试",
       importing: "正在读取文件夹…", imported: "已导入 {added} 个，跳过 {skipped} 个（重复或非视频），读取失败 {failed} 个。",
       previous: "上一集", next: "下一集", remove: "移除", search: "搜索视频或路径", repeat: "循环模式", repeatOff: "顺序播放", repeatAll: "列表循环", repeatOne: "单集循环",
-      localHint: "本地文件重新选择后可恢复进度；在线列表会保存在此浏览器。", update: "保存进度并更新", updateReady: "新版本已就绪，可稍后更新，避免打断播放。", later: "稍后", updateFailed: "更新失败，请稍后重试。",
+      localHint: "本地文件重新选择后可恢复进度；在线列表会保存在此浏览器。",
       copyLink: "复制播放链接", linkCopied: "播放链接已复制，打开即可播放此视频。", copyFailed: "无法自动复制，请手动复制：{link}", launchInvalid: "打开的链接无效，仅支持 HTTP/HTTPS 视频地址。",
       folderDenied: "没有获得文件夹的读取权限。请点「导入文件夹」重新选择。", subtitlesMatched: "已为 {count} 个视频自动加载同名字幕。", snapshotSaved: "已保存截图 {name}", snapshotBlocked: "无法截图：该在线视频的服务器不允许读取画面（未开启跨域）。本地视频不受影响。", snapshotUnavailable: "视频画面还没加载好，请稍后再截图。", pipFailed: "当前无法进入画中画，请先播放视频再试。",
     },
@@ -263,7 +262,7 @@ const translations: Record<Language, VideoPlayerMessages> = {
       network: "Unable to load video. Check your connection and resource URL.", decode: "Decoding failed. The file may be damaged or use an unsupported codec.", unknown: "Playback failed. Retry or choose another video.", retry: "Retry",
       importing: "Reading folder…", imported: "Imported {added}; skipped {skipped} (duplicate or non-video); failed to read {failed}.",
       previous: "Previous", next: "Next", remove: "Remove", search: "Search videos or paths", repeat: "Repeat mode", repeatOff: "In order", repeatAll: "Repeat all", repeatOne: "Repeat one",
-      localHint: "Reselect local files to resume progress. Online playlists are saved in this browser.", update: "Save progress and update", updateReady: "An update is ready. You can update later to avoid interrupting playback.", later: "Later", updateFailed: "Update failed. Please try again later.",
+      localHint: "Reselect local files to resume progress. Online playlists are saved in this browser.",
       copyLink: "Copy playback link", linkCopied: "Link copied. Opening it plays this video.", copyFailed: "Unable to copy automatically. Copy this link: {link}", launchInvalid: "The opened link is invalid. Only HTTP/HTTPS video URLs are supported.",
       folderDenied: "Folder access wasn't granted. Choose Import Folder to select it again.", subtitlesMatched: "Loaded matching subtitles for {count} videos.", snapshotSaved: "Saved frame {name}", snapshotBlocked: "Can't capture this frame: the video's server doesn't allow reading its pixels (no CORS). Local videos are unaffected.", snapshotUnavailable: "The picture hasn't loaded yet. Try again in a moment.", pipFailed: "Picture in picture is unavailable right now. Start playback and try again.",
     },

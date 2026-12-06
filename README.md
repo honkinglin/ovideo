@@ -76,7 +76,7 @@ Ovideo is a Progressive Web App (PWA) that can be installed on your device for a
 ### Installation
 - **Desktop**: Look for the install prompt in the address bar or the install button in the app
 - **Mobile**: Use "Add to Home Screen" option in your browser menu
-- **Updates**: The app prompts when a new version is available; choose when to apply it.
+- **Updates**: New versions apply automatically. If a video is open or a job is running, the update waits until the next time the app is opened.
 - **Brand Consistency**: Uses the project logo for all PWA icons across different platforms
 
 ### Offline Capabilities

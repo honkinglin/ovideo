@@ -18,7 +18,7 @@ import { useUrlDialog } from "./hooks/use-url-dialog"
 import { useDragAndDrop } from "./hooks/use-drag-drop"
 import { useClearDialog } from "./hooks/use-clear-dialog"
 import { pageLanguage, usePreferences } from "./hooks/use-preferences"
-import { UpdateNotice } from "./update-notice"
+import { useAutoUpdate } from "./auto-update"
 import { StudyTools } from "./study-tools"
 import { useSegmentLoop } from "./hooks/use-segment-loop"
 import { usePlayerShortcuts } from "./hooks/use-player-shortcuts"
@@ -171,6 +171,7 @@ export function VideoPlayer() {
 
   // In-browser media tools (ffmpeg.wasm, loaded on first use).
   const jobs = useMediaJobs()
+  useAutoUpdate(!currentItem && !jobs.job)
   const [jobResult, setJobResult] = useState<File | null>(null)
   // Generated subtitles are kept apart from playlist items so attaching one
   // doesn't change the current item and restart playback.
@@ -339,7 +340,6 @@ export function VideoPlayer() {
         </div>
       </header>
 
-      <UpdateNotice messages={messages.feedback} onBeforeUpdate={stopPlayback} />
 
       <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-h-0 flex-col gap-4 p-4 lg:overflow-y-auto lg:p-5">

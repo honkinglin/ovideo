@@ -32,6 +32,7 @@
 - **🔁 Convert to MP4** - Files the browser can't play (e.g. MKV with AC3, AVI) convert to MP4 locally with ffmpeg.wasm; compatible streams are copied, embedded text subtitles are extracted
 - **✂️ Clip Export** - Save the A–B segment as an MP4
 - **🤖 AI Subtitles** - Generate timed SRT subtitles from speech with Whisper (transformers.js), on WebGPU when available
+- **🌍 Subtitle Translation** - Translate loaded subtitles into another language, alone or bilingual, with Chrome's built-in translator or Opus-MT models
 
 ### 🎨 User Experience
 - **🌓 Theme Support** - Automatic dark/light theme switching
@@ -206,14 +207,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Landing pages and SEO
 
-`seo/pages.ts` holds the copy for the home page and the format landing pages (`/m3u8-player/`, `/dash-player/`, `/ts-player/`, `/local-video-player/`, `/ab-repeat-player/`, `/convert-to-mp4/`, `/ai-subtitle-generator/`), each in Chinese (root) and English (`/en/…`). The `ovideo-seo-pages` plugin in `vite.config.ts` renders each page's title, description, canonical and hreflang links, Open Graph tags and FAQ structured data, plus a crawlable article below the player, and emits `sitemap.xml` and `robots.txt`. A localized page opens the player in its language and uses its own `<h1>`. Note that crawlers read `robots.txt` only at a domain root, so the generated file takes effect with a custom domain.
+`seo/pages.ts` holds the copy for the home page and the format landing pages (`/m3u8-player/`, `/dash-player/`, `/ts-player/`, `/local-video-player/`, `/ab-repeat-player/`, `/convert-to-mp4/`, `/ai-subtitle-generator/`, `/subtitle-translator/`), each in Chinese (root) and English (`/en/…`). The `ovideo-seo-pages` plugin in `vite.config.ts` renders each page's title, description, canonical and hreflang links, Open Graph tags and FAQ structured data, plus a crawlable article below the player, and emits `sitemap.xml` and `robots.txt`. A localized page opens the player in its language and uses its own `<h1>`. Note that crawlers read `robots.txt` only at a domain root, so the generated file takes effect with a custom domain.
 
 ## Playback and storage notes
 
 - Online sources must be direct HTTP/HTTPS media URLs, not website pages. Playback depends on browser codecs and server access rules (CORS). URLs ending in `.m3u8` play through hls.js where MediaSource is available, otherwise through native HLS (Safari). URLs ending in `.mpd` play through dash.js (MediaSource, or ManagedMediaSource on iOS 17.1+); DRM-protected streams are reported as unplayable.
 - Local file progress is matched by relative path/name, size, and modification time. Select the same files again to resume. Where the File System Access API exists (Chromium desktop), Import Folder uses the system folder picker and stores only the folder handle in IndexedDB so it can be reopened later, after the browser grants permission again; video bytes are never stored.
 - Frame snapshots of remote videos need the server to allow CORS; local videos always work.
-- Media tools work on local files only. The ffmpeg.wasm engine (~32 MB, single-threaded so no cross-origin isolation headers are needed) and the ONNX runtime are served from this site and fetched on first use, not precached. The Whisper model (`onnx-community/whisper-base`, ~80 MB) is downloaded from the Hugging Face hub on first use; audio and video never leave the device. Conversion output is held in memory, so very large files (over ~2 GB) can fail.
+- Media tools work on local files only. The ffmpeg.wasm engine (~32 MB, single-threaded so no cross-origin isolation headers are needed) and the ONNX runtime are served from this site and fetched on first use, not precached. The Whisper model (`onnx-community/whisper-base`, ~80 MB) is downloaded from the Hugging Face hub on first use; audio and video never leave the device. Subtitle translation (any video) uses Chrome's built-in Translator API when it covers the language pair; otherwise, or if its language pack download stalls, Opus-MT models (`Xenova/opus-mt-*`, ~110 MB per pair, pivoting through English) run in a worker, one line at a time, since batched input makes these models repeat themselves. Conversion output is held in memory, so very large files (over ~2 GB) can fail.
 - Remote URLs (including any query parameters) and the latest 200 progress entries are saved in browser localStorage. Clearing the playlist removes saved remote URLs; clearing site data removes all history and preferences.
 - Storage failures do not prevent playback. Videos within three seconds of the end restart from the beginning.
 - Deployment paths use `VITE_BASE` consistently for assets, manifest scope, and launch URL. For GitHub Pages use `VITE_BASE=/ovideo/ npm run build`.

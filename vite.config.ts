@@ -117,8 +117,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         // Social preview image is only fetched by crawlers; keep it out of the offline cache.
-        // Heavy on-demand engines (speech worker, ffmpeg core, dash.js) load only when used.
-        globIgnores: ['**/og-image.png', '**/transcribe.worker-*.js', '**/ffmpeg-core-*.js', '**/dash.all.min-*.js']
+        // Heavy on-demand engines (speech and translation workers, ffmpeg core, dash.js) load only when used.
+        globIgnores: ['**/og-image.png', '**/transcribe.worker-*.js', '**/translate.worker-*.js', '**/ffmpeg-core-*.js', '**/dash.all.min-*.js']
       },
       devOptions: {
         enabled: false

@@ -45,3 +45,27 @@ interface FileSystemHandle {
 interface Window {
   showDirectoryPicker?(options?: { id?: string; mode?: FileSystemPermissionMode; startIn?: string }): Promise<FileSystemDirectoryHandle>
 }
+
+// Built-in AI Translator and Language Detector APIs (desktop Chrome 138+). Models run on the device.
+type AIAvailability = "unavailable" | "downloadable" | "downloading" | "available"
+interface AIDownloadMonitor extends EventTarget {
+  addEventListener(type: "downloadprogress", listener: (event: Event & { loaded: number }) => void): void
+}
+interface BuiltInTranslator {
+  translate(input: string, options?: { signal?: AbortSignal }): Promise<string>
+  destroy(): void
+}
+interface BuiltInLanguageDetector {
+  detect(input: string): Promise<{ detectedLanguage: string; confidence: number }[]>
+  destroy(): void
+}
+// eslint-disable-next-line no-var -- `var` is how a global becomes visible on globalThis
+declare var Translator: {
+  availability(options: { sourceLanguage: string; targetLanguage: string }): Promise<AIAvailability>
+  create(options: { sourceLanguage: string; targetLanguage: string; signal?: AbortSignal; monitor?: (monitor: AIDownloadMonitor) => void }): Promise<BuiltInTranslator>
+} | undefined
+// eslint-disable-next-line no-var -- see above
+declare var LanguageDetector: {
+  availability(): Promise<AIAvailability>
+  create(options?: { signal?: AbortSignal; monitor?: (monitor: AIDownloadMonitor) => void }): Promise<BuiltInLanguageDetector>
+} | undefined

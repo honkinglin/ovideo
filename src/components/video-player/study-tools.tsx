@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { RefObject } from "react"
-import { Captions, ChevronRight, Repeat, Scissors, Sparkles } from "lucide-react"
+import { Captions, ChevronRight, Languages, Repeat, Scissors, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { ToolMessages, VideoPlayerMessages } from "./i18n"
 import { formatPosition, toWebVtt } from "./subtitles"
 import { SPEECH_LANGUAGES, type SpeechLanguage } from "./speech"
+import { TRANSLATION_LANGUAGES, type TranslationLanguage, type TranslationMode } from "./translation"
 import type { useSegmentLoop } from "./hooks/use-segment-loop"
 
 type StudyToolsProps = {
@@ -14,6 +15,9 @@ type StudyToolsProps = {
   onExportClip?: (start: number, end: number) => void
   onConvert?: () => void
   onGenerateSubtitles?: (language: SpeechLanguage) => void
+  /** Translate the loaded subtitles; the result comes back as initialSubtitle. */
+  onTranslateSubtitles: (subtitle: { name: string; text: string }, target: TranslationLanguage, mode: TranslationMode) => void
+  defaultTranslationTarget: TranslationLanguage
   toolsBusy: boolean
   toolMessages: ToolMessages
   videoRef: RefObject<HTMLVideoElement | null>
@@ -22,7 +26,7 @@ type StudyToolsProps = {
   messages: VideoPlayerMessages["study"]
 }
 
-export function StudyTools({ initialSubtitle, onExportClip, onConvert, onGenerateSubtitles, toolsBusy, toolMessages, videoRef, available, loop, messages }: StudyToolsProps) {
+export function StudyTools({ initialSubtitle, onExportClip, onConvert, onGenerateSubtitles, onTranslateSubtitles, defaultTranslationTarget, toolsBusy, toolMessages, videoRef, available, loop, messages }: StudyToolsProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const trackRef = useRef<HTMLTrackElement | null>(null)
   const generation = useRef(0)
@@ -32,6 +36,8 @@ export function StudyTools({ initialSubtitle, onExportClip, onConvert, onGenerat
   const [error, setError] = useState<"invalid" | "tooLarge" | "readFailed" | null>(null)
   const [invalidB, setInvalidB] = useState(false)
   const [speechLanguage, setSpeechLanguage] = useState<SpeechLanguage>("auto")
+  const [translationTarget, setTranslationTarget] = useState<TranslationLanguage>(defaultTranslationTarget)
+  const [translationMode, setTranslationMode] = useState<TranslationMode>("bilingual")
 
   useEffect(() => () => { generation.current++ }, [])
   useEffect(() => {
@@ -110,6 +116,19 @@ export function StudyTools({ initialSubtitle, onExportClip, onConvert, onGenerat
             </Button>
           </div>
           <p className="text-xs leading-relaxed text-muted-foreground">{onGenerateSubtitles ? toolMessages.aiHint : toolMessages.localOnly}</p>
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+            <select className="field-select h-9 text-xs" aria-label={toolMessages.translateTo} title={toolMessages.translateTo} value={translationTarget} disabled={!subtitle} onChange={(event) => setTranslationTarget(event.target.value as TranslationLanguage)}>
+              {TRANSLATION_LANGUAGES.map((code) => <option key={code} value={code}>{toolMessages.languages[code]}</option>)}
+            </select>
+            <select className="field-select h-9 text-xs" aria-label={toolMessages.translationMode} title={toolMessages.translationMode} value={translationMode} disabled={!subtitle} onChange={(event) => setTranslationMode(event.target.value as TranslationMode)}>
+              <option value="bilingual">{toolMessages.modeBilingual}</option>
+              <option value="translated">{toolMessages.modeTranslated}</option>
+            </select>
+            <Button size="sm" variant="outline" className="bg-card" disabled={!subtitle || toolsBusy} onClick={() => { if (subtitle) onTranslateSubtitles(subtitle, translationTarget, translationMode) }}>
+              <Languages className="mr-1.5 h-4 w-4 text-highlight" aria-hidden="true" />{toolMessages.translateSubtitles}
+            </Button>
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">{subtitle ? toolMessages.translateHint : toolMessages.translateNeedsSubtitle}</p>
         </section>
         <section className="space-y-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground"><Repeat className="h-4 w-4" aria-hidden="true" /><span aria-live="polite" className="tabular-nums">A {formatPosition(loop.a)} – B {formatPosition(loop.b)}</span></div>

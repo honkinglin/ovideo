@@ -32,6 +32,8 @@ import { downloadFile } from "./download"
 import { convertToMp4, exportClip, extractSpeechAudio } from "./media-engine"
 import { transcribe } from "./transcribe"
 import { toSrt } from "./speech"
+import { SAME_LANGUAGE, translateCues, UNKNOWN_SOURCE, UNSUPPORTED_PAIR } from "./translate"
+import { parseVtt, translatedCues, translatedName, type TranslationLanguage, type TranslationMode } from "./translation"
 
 // Status bar messages are stored as functions of the message table so they
 // follow a language switch.
@@ -224,6 +226,27 @@ export function VideoPlayer() {
     setJobResult(subtitle)
     setNotice((m) => m.tools.subtitlesGenerated.replace("{count}", String(cues.length)))
   }, [currentItem, jobs, reportFailure, setNotice])
+  const translateSubtitles = useCallback(async (subtitle: { name: string; text: string }, target: TranslationLanguage, mode: TranslationMode) => {
+    const item = currentItem
+    const cues = parseVtt(subtitle.text)
+    if (!item || !cues.length) return
+    const outcome = await jobs.run("translate", subtitle.name, (report) => translateCues(cues, target, {
+      download: (ratio) => report.stage("translator", ratio),
+      translate: (ratio) => report.stage("translate", ratio),
+    }))
+    if (!outcome.ok) {
+      const reason = outcome.reason === "failed" && outcome.error instanceof Error ? outcome.error.message : ""
+      reportFailure(outcome.reason, reason === UNSUPPORTED_PAIR ? (m) => m.tools.unsupportedPair
+        : reason === UNKNOWN_SOURCE ? (m) => m.tools.unknownSource
+        : reason === SAME_LANGUAGE ? (m) => m.tools.sameLanguage.replace("{lang}", m.tools.languages[target])
+        : (m) => m.tools.translateFailed)
+      return
+    }
+    const translated = new File([toSrt(translatedCues(cues, outcome.value, mode))], translatedName(subtitle.name, target), { type: "text/plain" })
+    setGeneratedSubtitles((current) => ({ ...current, [item.id]: translated }))
+    setJobResult(translated)
+    setNotice((m) => m.tools.translated.replace("{count}", String(cues.length)))
+  }, [currentItem, jobs, reportFailure, setNotice])
   const isLocalFile = !!currentItem?.file
   const canConvert = isLocalFile && (error === "unsupported" || error === "decode")
 
@@ -399,6 +422,8 @@ export function VideoPlayer() {
             onExportClip={isLocalFile ? (start, end) => void exportCurrentClip(start, end) : undefined}
             onConvert={isLocalFile ? () => void convertCurrent() : undefined}
             onGenerateSubtitles={isLocalFile ? (language) => void generateSubtitles(language) : undefined}
+            onTranslateSubtitles={(subtitle, target, mode) => void translateSubtitles(subtitle, target, mode)}
+            defaultTranslationTarget={language === "zh" ? "zh" : "en"}
             toolsBusy={!!jobs.job} toolMessages={messages.tools} videoRef={videoRef} available={canControlPlayback} loop={loop} messages={messages.study} />
         </div>
 

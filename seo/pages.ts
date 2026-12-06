@@ -358,4 +358,45 @@ export const SEO_PAGES: SeoPage[] = [
       },
     },
   },
+  {
+    slug: "subtitle-translator",
+    copy: {
+      zh: {
+        title: "字幕翻译 - 免费在线翻译 SRT/VTT 字幕，支持双语字幕 | Ovideo",
+        description: "在浏览器里把 SRT、VTT 字幕翻译成中文、英语、日语等语言，可生成中英双语字幕，边看视频边对照。免费，字幕不上传。",
+        heading: "字幕翻译",
+        lead: "把外语字幕翻译成你看得懂的语言",
+        intro: "导入一份 SRT 或 VTT 字幕，或者先用 AI 生成字幕，Ovideo 会逐条翻译并保留原来的时间轴，翻译好的字幕直接显示在视频上，也可以下载。选「双语对照」会把译文放在原文上方，适合学外语。翻译在你的设备上完成，字幕不会上传。",
+        steps: [
+          "打开视频，展开「字幕、片段循环与工具」，导入字幕文件，或点「AI 生成字幕」。",
+          "在「翻译成」里选择目标语言，再选择「双语对照」或「仅译文」。",
+          "点「翻译字幕」。完成后字幕自动替换，点「下载字幕」可以保存 .srt 文件。",
+        ],
+        faq: [
+          { q: "要花钱吗？字幕会上传吗？", a: "免费，也不会上传。新版桌面 Chrome 使用浏览器自带的本地翻译；其他浏览器第一次使用时会从 Hugging Face 下载约 110 MB 的开源翻译模型（Opus-MT），之后浏览器会缓存。" },
+          { q: "支持哪些语言？", a: "字幕可以是中文、英语、日语、韩语、法语、德语、西班牙语、俄语或意大利语。Chrome 可以翻译成列表里的所有语言；其他浏览器暂时只能翻译成中文、英语、法语、德语、西班牙语、俄语和意大利语。" },
+          { q: "翻译质量怎么样？", a: "日常对话和教程类内容通常可以看懂，但比不上人工翻译，专有名词和口语偶尔会翻错。字幕会逐条翻译，一句话被拆成两条时，译文可能不够通顺。" },
+        ],
+        linkText: "字幕翻译",
+      },
+      en: {
+        title: "Subtitle Translator - Translate SRT/VTT Subtitles Free, With Bilingual Mode | Ovideo",
+        description: "Translate SRT and VTT subtitles into English, Chinese, Spanish and more right in your browser, and show bilingual subtitles while you watch. Free, and your subtitles are never uploaded.",
+        heading: "Subtitle translator",
+        lead: "Translate subtitles into a language you read",
+        intro: "Import an SRT or VTT file, or generate subtitles with AI first, and Ovideo translates each line while keeping its timing. The translation appears on the video right away and can be downloaded. Bilingual mode shows the translation above the original line, which helps when learning a language. Translation happens on your device; subtitles are never uploaded.",
+        steps: [
+          "Open a video, expand Subtitles, segment loop & tools, then import a subtitle file or choose Generate subtitles with AI.",
+          "Pick a language under Translate into, then choose Bilingual or Translation only.",
+          "Choose Translate subtitles. The new subtitles replace the old ones; choose Download subtitles to save the .srt file.",
+        ],
+        faq: [
+          { q: "Does it cost anything? Are my subtitles uploaded?", a: "It's free and nothing is uploaded. Recent desktop Chrome uses its built-in on-device translator. Other browsers download an open-source translation model (Opus-MT, about 110 MB) from Hugging Face on first use, which your browser then caches." },
+          { q: "Which languages work?", a: "Subtitles can be in Chinese, English, Japanese, Korean, French, German, Spanish, Russian or Italian. Chrome translates into every language in the list; other browsers currently translate into Chinese, English, French, German, Spanish, Russian and Italian." },
+          { q: "How good are the translations?", a: "Everyday speech and tutorials are usually easy to follow, but it isn't a human translation: names and slang are sometimes wrong. Each line is translated on its own, so a sentence split across two lines may read awkwardly." },
+        ],
+        linkText: "Subtitle translator",
+      },
+    },
+  },
 ]

@@ -28,6 +28,7 @@ export function JobPanel({ job, result, onCancel, onDownload, onDismiss, message
   const label = current.phase === "loading" ? messages.loadingEngine
     : current.kind === "convert" ? messages.converting.replace("{name}", current.name)
     : current.kind === "clip" ? messages.exporting
+    : current.kind === "translate" ? (current.stage === "translator" ? messages.downloadingTranslator : messages.translating)
     : current.stage === "audio" ? messages.extractingAudio
     : current.stage === "model" ? messages.downloadingModel
     : messages.transcribing

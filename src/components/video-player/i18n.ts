@@ -81,6 +81,9 @@ export type ToolMessages = {
   generateSubtitles: string; speechLanguage: string; languages: Record<string, string>; aiHint: string
   extractingAudio: string; downloadingModel: string; subtitlesGenerated: string; noSpeech: string
   transcribeFailed: string; noAudio: string; downloadSubtitles: string
+  translateSubtitles: string; translateTo: string; translationMode: string; modeTranslated: string; modeBilingual: string
+  translateHint: string; translateNeedsSubtitle: string; downloadingTranslator: string; translating: string
+  translated: string; translateFailed: string; unsupportedPair: string; unknownSource: string; sameLanguage: string
 }
 
 export type VideoPlayerMessages = {
@@ -134,6 +137,12 @@ const translations: Record<Language, VideoPlayerMessages> = {
       extractingAudio: "正在提取音频", downloadingModel: "正在加载语音识别模型（首次需下载约 80 MB）",
       subtitlesGenerated: "已生成 {count} 条字幕并加载。", noSpeech: "没有识别到语音。",
       transcribeFailed: "字幕生成失败。可以换一个浏览器或稍后再试。", noAudio: "这个视频没有音轨。",
+      translateSubtitles: "翻译字幕", translateTo: "翻译成", translationMode: "字幕显示方式", modeTranslated: "仅译文", modeBilingual: "双语对照",
+      translateHint: "在本机翻译，字幕不会上传。新版桌面 Chrome 使用浏览器自带的翻译；其他浏览器第一次使用会从 Hugging Face 下载约 110 MB 的翻译模型，部分语言需要两个。",
+      translateNeedsSubtitle: "先导入或生成字幕，再翻译。",
+      downloadingTranslator: "正在下载翻译模型（只需一次）", translating: "正在翻译字幕",
+      translated: "已翻译 {count} 条字幕并加载。", translateFailed: "字幕翻译失败，请稍后再试。",
+      unsupportedPair: "这个浏览器暂时不支持这两种语言之间的翻译。新版桌面 Chrome 自带的翻译支持更多语言。", unknownSource: "无法识别字幕的语言，暂时不能翻译。", sameLanguage: "字幕已经是{lang}了。",
       downloadSubtitles: "下载字幕",
       tooLarge: "文件超过 2 GB，浏览器内存可能不够，转换可能失败。",
     },
@@ -246,6 +255,12 @@ const translations: Record<Language, VideoPlayerMessages> = {
       extractingAudio: "Extracting audio", downloadingModel: "Loading the speech model (80 MB download the first time)",
       subtitlesGenerated: "Generated and loaded {count} subtitle lines.", noSpeech: "No speech was recognized.",
       transcribeFailed: "Couldn't generate subtitles. Try another browser or try again later.", noAudio: "This video has no audio track.",
+      translateSubtitles: "Translate subtitles", translateTo: "Translate into", translationMode: "Subtitle display", modeTranslated: "Translation only", modeBilingual: "Bilingual",
+      translateHint: "Translated on this device; subtitles are never uploaded. Recent desktop Chrome uses its built-in translator. Other browsers download a 110 MB translation model from Hugging Face on first use, and some languages need two.",
+      translateNeedsSubtitle: "Import or generate subtitles first, then translate them.",
+      downloadingTranslator: "Downloading the translation model (one time only)", translating: "Translating subtitles",
+      translated: "Translated and loaded {count} subtitle lines.", translateFailed: "Couldn't translate the subtitles. Try again later.",
+      unsupportedPair: "This browser can't translate between these two languages yet. The built-in translator in recent desktop Chrome supports more languages.", unknownSource: "Couldn't tell which language the subtitles are in, so they can't be translated.", sameLanguage: "The subtitles are already in {lang}.",
       downloadSubtitles: "Download subtitles",
       tooLarge: "This file is over 2 GB and may not fit in browser memory, so conversion could fail.",
     },

@@ -255,6 +255,41 @@ test("loads a same-name subtitle on import and saves a frame snapshot", async ({
   await expect(page.getByText("已保存截图 sample_00-03.png")).toBeVisible()
 })
 
+test("translates loaded subtitles into bilingual subtitles and offers the download", async ({ page }) => {
+  // Stand in for Chrome's built-in translator so the test needs no model download.
+  await page.addInitScript(() => {
+    Object.assign(globalThis, {
+      Translator: {
+        availability: async () => "available",
+        create: async ({ targetLanguage }: { targetLanguage: string }) => ({ translate: async (text: string) => `[${targetLanguage}] ${text}`, destroy() {} }),
+      },
+      LanguageDetector: undefined,
+    })
+  })
+  await page.goto("/")
+  await page.locator('input[type=file][multiple]:not([webkitdirectory])').setInputFiles([
+    { name: "sample.mp4", mimeType: "video/mp4", buffer: readFileSync("tests/fixtures/sample.mp4") },
+    { name: "sample.srt", mimeType: "text/plain", buffer: Buffer.from("1\n00:00:00,000 --> 00:00:05,000\nGood morning, everyone.\n\n2\n00:00:05,000 --> 00:00:11,000\nThis is <i>the</i> second line.\n") },
+  ])
+  await page.getByText("字幕、片段循环与工具").click()
+  await expect(page.getByRole("combobox", { name: "翻译成" })).toHaveValue("zh")
+  await page.getByRole("button", { name: "翻译字幕" }).click()
+  await expect(page.getByRole("status").filter({ hasText: "已翻译 2 条字幕并加载" })).toBeVisible()
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) =>
+    [...([...video.textTracks].find((track) => track.mode === "showing")?.cues ?? [])].map((cue) => (cue as VTTCue).text))).toEqual([
+    "[zh] Good morning, everyone.\nGood morning, everyone.",
+    "[zh] This is the second line.\nThis is the second line.",
+  ])
+  await expect(page.getByText("sample.zh.srt").first()).toBeVisible()
+  const download = page.waitForEvent("download")
+  await page.getByRole("button", { name: "下载字幕" }).click()
+  expect((await download).suggestedFilename()).toBe("sample.zh.srt")
+  // Translating into the subtitles' own language is refused with a clear message.
+  await page.getByRole("combobox", { name: "翻译成" }).selectOption("en")
+  await page.getByRole("button", { name: "翻译字幕" }).click()
+  await expect(page.getByRole("status").filter({ hasText: "字幕已经是英语了" })).toBeVisible()
+})
+
 test("localized landing pages render their heading, language and article", async ({ page }) => {
   await page.goto("/en/m3u8-player/")
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("M3U8 player online")

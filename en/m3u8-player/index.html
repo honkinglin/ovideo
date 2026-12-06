@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Paste an M3U8 link to play HLS live or on-demand streams in your browser, no software needed. Works in Chrome, Edge, Firefox and Safari, with speed control, frame capture and picture in picture." />
     <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/en/m3u8-player/","description":"Paste an M3U8 link to play HLS live or on-demand streams in your browser, no software needed. Works in Chrome, Edge, Firefox and Safari, with speed control, frame capture and picture in picture.","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does it say the video failed to load?","acceptedAnswer":{"@type":"Answer","text":"Usually the server doesn't allow cross-origin requests (CORS), or the link needs a login or has expired. The Network panel in your browser's developer tools shows the exact error."}},{"@type":"Question","name":"Can it play live streams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both live and on-demand M3U8 playlists work."}},{"@type":"Question","name":"Can I drop a local .m3u8 file in?","acceptedAnswer":{"@type":"Answer","text":"No. An M3U8 file is only an index; its segments load from URLs, so use the online address. If you have .ts files, open them with Open Videos."}},{"@type":"Question","name":"Is DASH (.mpd) supported?","acceptedAnswer":{"@type":"Answer","text":"Not yet."}}]}</script><!--/seo:head-->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does it say the video failed to load?","acceptedAnswer":{"@type":"Answer","text":"Usually the server doesn't allow cross-origin requests (CORS), or the link needs a login or has expired. The Network panel in your browser's developer tools shows the exact error."}},{"@type":"Question","name":"Can it play live streams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both live and on-demand M3U8 playlists work."}},{"@type":"Question","name":"Can I drop a local .m3u8 file in?","acceptedAnswer":{"@type":"Answer","text":"No. An M3U8 file is only an index; its segments load from URLs, so use the online address. If you have .ts files, open them with Open Videos."}},{"@type":"Question","name":"Is DASH (.mpd) supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste an .mpd address the same way; see the DASH player page."}}]}</script><!--/seo:head-->
 
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#1B1F26" />
@@ -67,7 +67,7 @@
         } catch { /* Storage may be disabled. Keep document defaults. */ }
       })();
     </script>
-    <script type="module" crossorigin src="/ovideo/assets/index-BOqKq92N.js"></script>
+    <script type="module" crossorigin src="/ovideo/assets/index-CR6QU7f_.js"></script>
     <link rel="stylesheet" crossorigin href="/ovideo/assets/index-DHSmgH-Z.css">
   <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
   <body class="min-h-screen bg-background text-foreground">
@@ -90,13 +90,14 @@
             <div class="py-5"><h4 class="font-medium">Why does it say the video failed to load?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Usually the server doesn't allow cross-origin requests (CORS), or the link needs a login or has expired. The Network panel in your browser's developer tools shows the exact error.</p></div>
             <div class="py-5"><h4 class="font-medium">Can it play live streams?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Yes. Both live and on-demand M3U8 playlists work.</p></div>
             <div class="py-5"><h4 class="font-medium">Can I drop a local .m3u8 file in?</h4><p class="mt-2 leading-relaxed text-muted-foreground">No. An M3U8 file is only an index; its segments load from URLs, so use the online address. If you have .ts files, open them with Open Videos.</p></div>
-            <div class="py-5"><h4 class="font-medium">Is DASH (.mpd) supported?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Not yet.</p></div>
+            <div class="py-5"><h4 class="font-medium">Is DASH (.mpd) supported?</h4><p class="mt-2 leading-relaxed text-muted-foreground">Yes. Paste an .mpd address the same way; see the DASH player page.</p></div>
           </div>
         </section>
         <nav class="mt-12 border-t border-border pt-8" aria-label="More tools">
           <h3 class="text-sm font-semibold text-muted-foreground">More tools</h3>
           <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/">Online video player</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/dash-player/">DASH player</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ts-player/">TS player</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/local-video-player/">Local video player</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/en/ab-repeat-player/">A-B repeat player</a></li>

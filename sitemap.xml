@@ -21,6 +21,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/m3u8-player/"/>
   </url>
   <url>
+    <loc>https://honkinglin.github.io/ovideo/dash-player/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/dash-player/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/dash-player/"/>
+  </url>
+  <url>
+    <loc>https://honkinglin.github.io/ovideo/en/dash-player/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/dash-player/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/dash-player/"/>
+  </url>
+  <url>
     <loc>https://honkinglin.github.io/ovideo/ts-player/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/ts-player/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/ts-player/"/>

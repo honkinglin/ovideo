@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Title, description, canonical, social and structured data come from seo/pages.ts (see the seo plugin in vite.config.ts). -->
     <!--seo:head--><title>Ovideo - 在线视频播放器 | 本地视频、M3U8 在线播放，无需安装</title>
-    <meta name="description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链和 M3U8/HLS 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
+    <meta name="description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链、M3U8/HLS 和 DASH 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
     <link rel="canonical" href="https://honkinglin.github.io/ovideo/" />
     <link rel="alternate" hreflang="zh-CN" href="https://honkinglin.github.io/ovideo/" />
     <link rel="alternate" hreflang="en" href="https://honkinglin.github.io/ovideo/en/" />
@@ -15,17 +15,17 @@
     <meta property="og:site_name" content="Ovideo" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="Ovideo - 在线视频播放器 | 本地视频、M3U8 在线播放，无需安装" />
-    <meta property="og:description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链和 M3U8/HLS 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
+    <meta property="og:description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链、M3U8/HLS 和 DASH 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
     <meta property="og:url" content="https://honkinglin.github.io/ovideo/" />
     <meta property="og:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ovideo - 在线视频播放器 | 本地视频、M3U8 在线播放，无需安装" />
-    <meta name="twitter:description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链和 M3U8/HLS 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
+    <meta name="twitter:description" content="免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链、M3U8/HLS 和 DASH 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。" />
     <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/","description":"免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链和 M3U8/HLS 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"视频会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。本地视频由浏览器直接读取并播放，Ovideo 没有接收文件的服务器。"}},{"@type":"Question","name":"支持哪些格式？","acceptedAnswer":{"@type":"Answer","text":"浏览器能解码的格式都能播放：MP4（H.264）、WebM、MOV、Ogg，以及通过内置引擎播放的 MPEG-TS 和 M3U8/HLS。MKV 能否播放取决于其中的编码。"}},{"@type":"Question","name":"需要安装吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。你也可以在浏览器菜单里把 Ovideo 安装到桌面或主屏幕，在 Chrome 和 Edge 中安装后，还能把视频文件直接「用 Ovideo 打开」。"}},{"@type":"Question","name":"免费吗？","acceptedAnswer":{"@type":"Answer","text":"免费，源代码在 GitHub 上公开。"}}]}</script><!--/seo:head-->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/","description":"免费在线视频播放器：无需安装 App，直接播放本地视频、MP4 直链、M3U8/HLS 和 DASH 流，本地文件不会上传。支持播放列表、续播、倍速、外挂字幕和 A-B 循环。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"视频会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。本地视频由浏览器直接读取并播放，Ovideo 没有接收文件的服务器。"}},{"@type":"Question","name":"支持哪些格式？","acceptedAnswer":{"@type":"Answer","text":"浏览器能解码的格式都能播放：MP4（H.264）、WebM、MOV、Ogg，以及通过内置引擎播放的 MPEG-TS、M3U8/HLS 和 DASH（.mpd）。MKV 能否播放取决于其中的编码。"}},{"@type":"Question","name":"需要安装吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。你也可以在浏览器菜单里把 Ovideo 安装到桌面或主屏幕，在 Chrome 和 Edge 中安装后，还能把视频文件直接「用 Ovideo 打开」。"}},{"@type":"Question","name":"免费吗？","acceptedAnswer":{"@type":"Answer","text":"免费，源代码在 GitHub 上公开。"}}]}</script><!--/seo:head-->
 
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#1B1F26" />
@@ -67,7 +67,7 @@
         } catch { /* Storage may be disabled. Keep document defaults. */ }
       })();
     </script>
-    <script type="module" crossorigin src="/ovideo/assets/index-BOqKq92N.js"></script>
+    <script type="module" crossorigin src="/ovideo/assets/index-CR6QU7f_.js"></script>
     <link rel="stylesheet" crossorigin href="/ovideo/assets/index-DHSmgH-Z.css">
   <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
   <body class="min-h-screen bg-background text-foreground">
@@ -80,7 +80,7 @@
           <h3 class="text-lg font-semibold">使用方法</h3>
           <ol class="mt-4 space-y-3">
             <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">1</span><span>点「打开视频」选择文件，或直接把文件、文件夹拖进播放区。</span></li>
-            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>想看在线视频，点「添加链接」，粘贴视频直链或 M3U8 地址。</span></li>
+            <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">2</span><span>想看在线视频，点「添加链接」，粘贴视频直链、M3U8 或 MPD 地址。</span></li>
             <li class="flex gap-4 leading-relaxed"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">3</span><span>在右侧播放列表切换视频。进度会自动保存，下次打开同一个文件会从上次的位置继续。</span></li>
           </ol>
         </section>
@@ -88,7 +88,7 @@
           <h3 class="text-lg font-semibold">常见问题</h3>
           <div class="mt-2 divide-y divide-border">
             <div class="py-5"><h4 class="font-medium">视频会上传到服务器吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不会。本地视频由浏览器直接读取并播放，Ovideo 没有接收文件的服务器。</p></div>
-            <div class="py-5"><h4 class="font-medium">支持哪些格式？</h4><p class="mt-2 leading-relaxed text-muted-foreground">浏览器能解码的格式都能播放：MP4（H.264）、WebM、MOV、Ogg，以及通过内置引擎播放的 MPEG-TS 和 M3U8/HLS。MKV 能否播放取决于其中的编码。</p></div>
+            <div class="py-5"><h4 class="font-medium">支持哪些格式？</h4><p class="mt-2 leading-relaxed text-muted-foreground">浏览器能解码的格式都能播放：MP4（H.264）、WebM、MOV、Ogg，以及通过内置引擎播放的 MPEG-TS、M3U8/HLS 和 DASH（.mpd）。MKV 能否播放取决于其中的编码。</p></div>
             <div class="py-5"><h4 class="font-medium">需要安装吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不需要。你也可以在浏览器菜单里把 Ovideo 安装到桌面或主屏幕，在 Chrome 和 Edge 中安装后，还能把视频文件直接「用 Ovideo 打开」。</p></div>
             <div class="py-5"><h4 class="font-medium">免费吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">免费，源代码在 GitHub 上公开。</p></div>
           </div>
@@ -97,6 +97,7 @@
           <h3 class="text-sm font-semibold text-muted-foreground">其他工具</h3>
           <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/m3u8-player/">M3U8 在线播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/dash-player/">DASH 在线播放器</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ts-player/">TS 视频在线播放</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/">本地视频在线播放</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ab-repeat-player/">视频 AB 循环播放</a></li>

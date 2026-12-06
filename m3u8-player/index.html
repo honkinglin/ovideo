@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。" />
     <meta name="twitter:image" content="https://honkinglin.github.io/ovideo/og-image.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ovideo","url":"https://honkinglin.github.io/ovideo/m3u8-player/","description":"粘贴 M3U8 链接即可在浏览器中播放 HLS 直播或点播流，无需安装软件。支持 Chrome、Edge、Firefox 和 Safari，可倍速、截图、画中画。","image":"https://honkinglin.github.io/ovideo/og-image.png","operatingSystem":"Any","browserRequirements":"Requires a modern browser with HTML5 video","applicationCategory":"MultimediaApplication","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么提示视频加载失败？","acceptedAnswer":{"@type":"Answer","text":"最常见的原因是视频服务器没有允许跨域访问（CORS），或者链接需要登录、已经过期。可以在浏览器开发者工具的网络面板里查看具体报错。"}},{"@type":"Question","name":"能播放直播流吗？","acceptedAnswer":{"@type":"Answer","text":"可以。直播和点播的 M3U8 都支持。"}},{"@type":"Question","name":"能把本地的 .m3u8 文件拖进来播放吗？","acceptedAnswer":{"@type":"Answer","text":"不能。M3U8 只是一个索引文件，里面的分片需要通过网址加载，请使用在线地址。如果你手里是 .ts 文件，可以直接用「打开视频」播放。"}},{"@type":"Question","name":"支持 DASH（.mpd）吗？","acceptedAnswer":{"@type":"Answer","text":"目前不支持。"}}]}</script><!--/seo:head-->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么提示视频加载失败？","acceptedAnswer":{"@type":"Answer","text":"最常见的原因是视频服务器没有允许跨域访问（CORS），或者链接需要登录、已经过期。可以在浏览器开发者工具的网络面板里查看具体报错。"}},{"@type":"Question","name":"能播放直播流吗？","acceptedAnswer":{"@type":"Answer","text":"可以。直播和点播的 M3U8 都支持。"}},{"@type":"Question","name":"能把本地的 .m3u8 文件拖进来播放吗？","acceptedAnswer":{"@type":"Answer","text":"不能。M3U8 只是一个索引文件，里面的分片需要通过网址加载，请使用在线地址。如果你手里是 .ts 文件，可以直接用「打开视频」播放。"}},{"@type":"Question","name":"支持 DASH（.mpd）吗？","acceptedAnswer":{"@type":"Answer","text":"支持，粘贴 .mpd 地址的方式和 M3U8 一样，详见 DASH 在线播放器。"}}]}</script><!--/seo:head-->
 
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#1B1F26" />
@@ -67,7 +67,7 @@
         } catch { /* Storage may be disabled. Keep document defaults. */ }
       })();
     </script>
-    <script type="module" crossorigin src="/ovideo/assets/index-BOqKq92N.js"></script>
+    <script type="module" crossorigin src="/ovideo/assets/index-CR6QU7f_.js"></script>
     <link rel="stylesheet" crossorigin href="/ovideo/assets/index-DHSmgH-Z.css">
   <link rel="manifest" href="/ovideo/manifest.webmanifest"></head>
   <body class="min-h-screen bg-background text-foreground">
@@ -90,13 +90,14 @@
             <div class="py-5"><h4 class="font-medium">为什么提示视频加载失败？</h4><p class="mt-2 leading-relaxed text-muted-foreground">最常见的原因是视频服务器没有允许跨域访问（CORS），或者链接需要登录、已经过期。可以在浏览器开发者工具的网络面板里查看具体报错。</p></div>
             <div class="py-5"><h4 class="font-medium">能播放直播流吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">可以。直播和点播的 M3U8 都支持。</p></div>
             <div class="py-5"><h4 class="font-medium">能把本地的 .m3u8 文件拖进来播放吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">不能。M3U8 只是一个索引文件，里面的分片需要通过网址加载，请使用在线地址。如果你手里是 .ts 文件，可以直接用「打开视频」播放。</p></div>
-            <div class="py-5"><h4 class="font-medium">支持 DASH（.mpd）吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">目前不支持。</p></div>
+            <div class="py-5"><h4 class="font-medium">支持 DASH（.mpd）吗？</h4><p class="mt-2 leading-relaxed text-muted-foreground">支持，粘贴 .mpd 地址的方式和 M3U8 一样，详见 DASH 在线播放器。</p></div>
           </div>
         </section>
         <nav class="mt-12 border-t border-border pt-8" aria-label="其他工具">
           <h3 class="text-sm font-semibold text-muted-foreground">其他工具</h3>
           <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/">在线视频播放器</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/dash-player/">DASH 在线播放器</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ts-player/">TS 视频在线播放</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/local-video-player/">本地视频在线播放</a></li>
             <li><a class="text-highlight underline-offset-4 hover:underline" href="/ovideo/ab-repeat-player/">视频 AB 循环播放</a></li>

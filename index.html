@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%logo.svg" />
@@ -38,12 +38,13 @@
             : "light";
         document.documentElement.classList.toggle("dark", theme === "dark");
 
-        // Localized landing pages declare their language; it wins over the stored preference.
-        const pageLanguage = document.documentElement.dataset.pageLang;
-        const languageKey = "ovideo.preferences.language";
-        const storedLanguage = pageLanguage || localStorage.getItem(languageKey);
-        document.documentElement.lang =
-          storedLanguage === "en" ? "en" : "zh-CN";
+        // Same order as use-preferences.ts: page, visitor's choice, browser, English.
+        const language =
+          document.documentElement.dataset.pageLang ||
+          localStorage.getItem("ovideo.preferences.locale") ||
+          (localStorage.getItem("ovideo.preferences.language") === "en" ? "en" : null) ||
+          (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+        document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
         } catch { /* Storage may be disabled. Keep document defaults. */ }
       })();
     </script>

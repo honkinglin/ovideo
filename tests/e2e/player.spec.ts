@@ -291,17 +291,33 @@ test("translates loaded subtitles into bilingual subtitles and offers the downlo
 })
 
 test("localized landing pages render their heading, language and article", async ({ page }) => {
-  await page.goto("/en/m3u8-player/")
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("M3U8 player online")
-  await expect(page.getByRole("button", { name: "Open Videos", exact: true })).toBeVisible()
-  await expect(page.locator("html")).toHaveAttribute("lang", "en")
-  await expect(page.getByRole("heading", { name: "Why does it say the video failed to load?" })).toBeAttached()
-  await page.getByRole("link", { name: "TS player" }).click()
-  await expect(page).toHaveURL(/\/en\/ts-player\/$/)
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("TS video player online")
+  await page.goto("/zh/m3u8-player/")
+  await expect(page.getByRole("heading", { level: 1, name: "M3U8 在线播放器" })).toBeVisible()
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN")
+  await expect(page.locator("article h2")).toHaveText("粘贴 M3U8 地址，直接在浏览器里播放")
+  // A Chinese browser on the English page reads it in Chinese, article included.
   await page.goto("/m3u8-player/")
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("M3U8 在线播放器")
-  await expect(page.getByRole("button", { name: "打开视频", exact: true })).toBeVisible()
+  await expect(page.locator("article h2")).toHaveText("粘贴 M3U8 地址，直接在浏览器里播放")
+  await page.getByRole("button", { name: "Switch to English" }).click()
+  await expect(page.locator("article h2")).toHaveText("Paste an M3U8 address and play it in your browser")
+  await expect(page.getByRole("heading", { level: 1, name: "M3U8 player online" })).toBeVisible()
+  await page.reload()
+  await expect(page.locator("html")).toHaveAttribute("lang", "en")
+})
+
+test.describe("English browsers", () => {
+  test.use({ locale: "en-US" })
+  test("get English by default, including from former /en/ links", async ({ page }) => {
+    // What earlier releases stored for everyone must not force Chinese.
+    await page.addInitScript(() => localStorage.setItem("ovideo.preferences.language", "zh"))
+    await page.goto("/")
+    await expect(page.locator("html")).toHaveAttribute("lang", "en")
+    await expect(page.getByRole("button", { name: "Add Link" })).toBeVisible()
+    await page.goto("/en/ts-player/?from=old")
+    await expect(page).toHaveURL("/ts-player/?from=old")
+    expect(new URL(page.url()).pathname).toBe("/ts-player/")
+    await expect(page.getByRole("heading", { level: 1, name: "TS video player online" })).toBeVisible()
+  })
 })
 
 test("converts an unplayable MKV to MP4 in the browser, keeping its subtitles", async ({ page }) => {

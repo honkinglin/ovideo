@@ -1,15 +1,15 @@
 import { type Locale, SECTION_TITLES, SEO_PAGES, type SeoPage } from "./pages"
 
-const LOCALES: Locale[] = ["zh", "en"]
+const LOCALES: Locale[] = ["en", "zh"]
 const HTML_LANG: Record<Locale, string> = { zh: "zh-CN", en: "en" }
 
 const escape = (value: string) => value
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c")
 
-/** Path below the site root, e.g. "" or "en/m3u8-player/". */
+/** Path below the site root, e.g. "" or "zh/m3u8-player/". English is the default. */
 export function pagePath(locale: Locale, slug: string) {
-  return `${locale === "en" ? "en/" : ""}${slug ? `${slug}/` : ""}`
+  return `${locale === "zh" ? "zh/" : ""}${slug ? `${slug}/` : ""}`
 }
 
 export function renderHead(page: SeoPage, locale: Locale, site: string) {
@@ -39,7 +39,7 @@ export function renderHead(page: SeoPage, locale: Locale, site: string) {
     <meta name="description" content="${escape(copy.description)}" />
     <link rel="canonical" href="${url}" />
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${site + pagePath("zh", page.slug)}" />
+    <link rel="alternate" hreflang="x-default" href="${site + pagePath("en", page.slug)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ovideo" />
     <meta property="og:locale" content="${locale === "zh" ? "zh_CN" : "en_US"}" />
@@ -62,7 +62,7 @@ export function renderArticle(page: SeoPage, locale: Locale, base: string) {
   const copy = page.copy[locale]
   const titles = SECTION_TITLES[locale]
   const others = SEO_PAGES.filter((other) => other.slug !== page.slug)
-  return `<article class="border-t border-border bg-background">
+  return `<article data-article="${locale}" lang="${HTML_LANG[locale]}" class="border-t border-border bg-background">
       <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">${escape(copy.lead)}</h2>
         <p class="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground">${escape(copy.intro)}</p>
@@ -82,7 +82,7 @@ export function renderArticle(page: SeoPage, locale: Locale, base: string) {
           <h3 class="text-sm font-semibold text-muted-foreground">${titles.more}</h3>
           <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             ${others.map((other) => `<li><a class="text-highlight underline-offset-4 hover:underline" href="${base}${pagePath(locale, other.slug)}">${escape(other.copy[locale].linkText)}</a></li>`).join("\n            ")}
-            <li><a class="text-highlight underline-offset-4 hover:underline" href="${base}${pagePath(locale === "zh" ? "en" : "zh", page.slug)}" hreflang="${HTML_LANG[locale === "zh" ? "en" : "zh"]}">${locale === "zh" ? "English" : "中文"}</a></li>
+            <li><a class="text-highlight underline-offset-4 hover:underline" href="${base}${pagePath(locale === "zh" ? "en" : "zh", page.slug)}" hreflang="${HTML_LANG[locale === "zh" ? "en" : "zh"]}" data-language="${locale === "zh" ? "en" : "zh"}">${locale === "zh" ? "English" : "中文"}</a></li>
           </ul>
         </nav>
       </div>
@@ -91,15 +91,38 @@ export function renderArticle(page: SeoPage, locale: Locale, base: string) {
 
 /** Replaces the marked SEO regions of the built index.html for one page. */
 export function applyPage(html: string, page: SeoPage, locale: Locale, site: string, base: string) {
-  const copy = page.copy[locale]
+  // Only /zh/ pages force a language; English pages follow the visitor. The other
+  // language's article rides along, inert, for when the interface uses it.
+  const forced = locale === "zh" ? ` data-page-lang="zh"` : ""
+  const other: Locale = locale === "zh" ? "en" : "zh"
   return html
-    .replace(/<html[^>]*>/, `<html lang="${HTML_LANG[locale]}" data-page-lang="${locale}" data-heading="${escape(copy.heading)}">`)
+    .replace(/<html[^>]*>/, `<html lang="${HTML_LANG[locale]}"${forced} data-heading-en="${escape(page.copy.en.heading)}" data-heading-zh="${escape(page.copy.zh.heading)}">`)
     .replace(/<!--seo:head-->[\s\S]*?<!--\/seo:head-->/, `<!--seo:head-->${renderHead(page, locale, site)}<!--/seo:head-->`)
-    .replace(/<!--seo:article-->[\s\S]*?<!--\/seo:article-->/, `<!--seo:article-->${renderArticle(page, locale, base)}<!--/seo:article-->`)
+    .replace(/<!--seo:article-->[\s\S]*?<!--\/seo:article-->/, `<!--seo:article-->${renderArticle(page, locale, base)}<template data-article="${other}">${renderArticle(page, other, base)}</template><!--/seo:article-->`)
 }
 
 export function allPages() {
   return SEO_PAGES.flatMap((page) => LOCALES.map((locale) => ({ page, locale, path: pagePath(locale, page.slug) })))
+}
+
+/** Keeps links to the former /en/ pages working, with their query string. */
+export function renderRedirect(page: SeoPage, site: string, base: string) {
+  const path = pagePath("en", page.slug)
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>${escape(page.copy.en.title)}</title>
+<link rel="canonical" href="${site + path}" />
+<script>
+try { if (!localStorage.getItem("ovideo.preferences.locale")) localStorage.setItem("ovideo.preferences.locale", "en") } catch {}
+location.replace(${json(base + path)} + location.search + location.hash)
+</script>
+<meta http-equiv="refresh" content="0; url=${base + path}" />
+</head>
+<body><a href="${base + path}">Ovideo</a></body>
+</html>
+`
 }
 
 export function renderSitemap(site: string) {

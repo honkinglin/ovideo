@@ -3,12 +3,12 @@ import react from "@vitejs/plugin-react"
 import { VitePWA } from "vite-plugin-pwa"
 import { fileURLToPath, URL } from "node:url"
 import { SEO_PAGES } from "./seo/pages"
-import { allPages, applyPage, renderSitemap } from "./seo/render"
+import { allPages, applyPage, renderRedirect, renderSitemap } from "./seo/render"
 
 const base = `/${(process.env.VITE_BASE || "").replace(/^\/+|\/+$/g, "")}/`.replace(/\/+/g, "/")
 
 // Renders the home page's SEO tags and article into index.html, then emits a
-// static copy per landing page and language (e.g. en/m3u8-player/index.html),
+// static copy per landing page and language (e.g. zh/m3u8-player/index.html),
 // plus sitemap.xml and robots.txt. Content lives in seo/pages.ts.
 function seoPages(): Plugin {
   let site = ""
@@ -21,7 +21,7 @@ function seoPages(): Plugin {
     },
     transformIndexHtml: {
       order: "post",
-      handler: (html) => applyPage(html, SEO_PAGES[0], "zh", site, base),
+      handler: (html) => applyPage(html, SEO_PAGES[0], "en", site, base),
     },
     generateBundle: {
       order: "post",
@@ -31,6 +31,9 @@ function seoPages(): Plugin {
         const html = String(index.source)
         for (const { page, locale, path } of allPages()) {
           if (path) this.emitFile({ type: "asset", fileName: `${path}index.html`, source: applyPage(html, page, locale, site, base) })
+        }
+        for (const page of SEO_PAGES) {
+          this.emitFile({ type: "asset", fileName: `en/${page.slug ? `${page.slug}/` : ""}index.html`, source: renderRedirect(page, site, base) })
         }
         this.emitFile({ type: "asset", fileName: "sitemap.xml", source: renderSitemap(site) })
         this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n` })
@@ -50,6 +53,7 @@ export default defineConfig({
       includeAssets: ['apple-touch-icon.png', 'logo.svg'],
       manifest: {
         name: 'Ovideo - Modern Web Video Player',
+        lang: 'en',
         short_name: 'Ovideo',
         description: 'Play local videos, MP4 links, M3U8/HLS and DASH streams in your browser. No app to install; local files are never uploaded.',
         theme_color: '#1B1F26',

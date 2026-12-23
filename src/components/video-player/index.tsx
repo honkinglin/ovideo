@@ -17,7 +17,7 @@ import { useVideoPlayback } from "./hooks/use-video-playback"
 import { useUrlDialog } from "./hooks/use-url-dialog"
 import { useDragAndDrop } from "./hooks/use-drag-drop"
 import { useClearDialog } from "./hooks/use-clear-dialog"
-import { pageLanguage, usePreferences } from "./hooks/use-preferences"
+import { usePreferences } from "./hooks/use-preferences"
 import { useAutoUpdate } from "./auto-update"
 import { StudyTools } from "./study-tools"
 import { useSegmentLoop } from "./hooks/use-segment-loop"
@@ -307,9 +307,9 @@ export function VideoPlayer() {
     } else move(1, repeat === "all")
   }, [repeat, playlist.length, move, handleTogglePlayback, rewindOnEnd])
 
-  // Landing pages set their own heading; it applies while the UI shows the page's language.
-  const pageHeading = document.documentElement.dataset.heading
-  const heading = pageHeading && pageLanguage() === language ? pageHeading : messages.app.title
+  // Landing pages set their own heading in both languages.
+  const { headingEn, headingZh } = document.documentElement.dataset
+  const heading = (language === "zh" ? headingZh : headingEn) || messages.app.title
   const statusMessage = isImporting || folder.busy ? messages.feedback.importing : notice?.(messages) ?? ""
   const currentIndex = playlist.findIndex((item) => item.id === currentId)
 

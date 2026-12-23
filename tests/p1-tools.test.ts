@@ -5,7 +5,7 @@ import { readFolder } from "../src/components/video-player/folder-access"
 import { snapshotName } from "../src/components/video-player/hooks/use-video-tools"
 import { useVideoPlaylist } from "../src/components/video-player/hooks/use-video-playlist"
 import { SEO_PAGES } from "../seo/pages"
-import { allPages, applyPage, pagePath, renderSitemap } from "../seo/render"
+import { allPages, applyPage, pagePath, renderRedirect, renderSitemap } from "../seo/render"
 
 afterEach(cleanup)
 
@@ -55,15 +55,19 @@ it("renders every landing page and language with its own head, article and links
   expect(pages).toHaveLength(SEO_PAGES.length * 2)
   const m3u8 = SEO_PAGES.find((page) => page.slug === "m3u8-player")!
   const en = applyPage(html, m3u8, "en", site, "/")
-  expect(en).toContain('<html lang="en" data-page-lang="en" data-heading="M3U8 player online">')
-  expect(en).toContain('<link rel="canonical" href="https://ovideo.test/en/m3u8-player/" />')
-  expect(en).toContain('hreflang="zh-CN" href="https://ovideo.test/m3u8-player/"')
+  expect(en).toContain('<html lang="en" data-heading-en="M3U8 player online" data-heading-zh="M3U8 在线播放器">')
+  expect(en).toContain('<link rel="canonical" href="https://ovideo.test/m3u8-player/" />')
+  expect(en).toContain('hreflang="zh-CN" href="https://ovideo.test/zh/m3u8-player/"')
   expect(en).toContain('"@type":"FAQPage"')
-  expect(en).toContain('href="/en/ts-player/"')
-  expect(en).not.toContain('href="/en/m3u8-player/"')
+  expect(en).toContain('href="/ts-player/"')
+  expect(en).toContain('<template data-article="zh">')
+  expect(applyPage(html, m3u8, "zh", site, "/")).toContain('data-page-lang="zh"')
+  const redirect = renderRedirect(m3u8, site, "/app/")
+  expect(redirect).toContain('location.replace("/app/m3u8-player/" + location.search + location.hash)')
   // Re-applying replaces rather than appends.
   expect(applyPage(en, m3u8, "zh", site, "/").match(/<title>/g)).toHaveLength(1)
-  expect(pagePath("zh", "")).toBe("")
+  expect(pagePath("en", "")).toBe("")
+  expect(pagePath("zh", "")).toBe("zh/")
   expect(renderSitemap(site).match(/<loc>/g)).toHaveLength(pages.length)
 })
 
